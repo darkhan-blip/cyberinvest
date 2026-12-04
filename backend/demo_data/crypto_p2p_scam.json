@@ -1,0 +1,936 @@
+{
+ "meta": {
+  "title": "P2P-скам «USDT Profit 3%/день»: трассировка вывода средств",
+  "description": "Синтетический кейс. Потерпевшие (12 заявлений) переводили USDT TRC-20 на кошелёк, указанный «менеджером» площадки. Требуется установить цепочку вывода средств и точки обналичивания.",
+  "seed": "TScamZFMmaJ3NDw9ycmRPSbWDAXojLU1CD",
+  "victims": [
+   "Tfk2VcbT7jUdAsRBaYzuVGRjo1apyEtmhk",
+   "T9dfFVQ63Qa5hqHtN8TFZvtY792Pq2RiHz",
+   "TE82m5zNrdCBpLPBsoqWtnA2F88uMnK3ZY",
+   "TP2XyHPuPAD5yY2JkjUT1afZgkNwDZZaYv",
+   "TtgYfCLdbGhF5f45kMjUu9x9ns4X1pC2N3",
+   "Tme6cJZXQ2Yc3g9LnM3FVUYpRNMQsG3QNx",
+   "TjkBBR9qjrve4TnEKHkimzLVnKqp6JsuWg",
+   "TTsfmQPM4uEtikVaoHgdQWyGEeiHZK7aYc",
+   "TeQ4HpnmbsxRHXbpwmLpJDmsy6HSuHmXJ7",
+   "T6atTh3YTLdcuTz2NmTogUVdv1waE82esR",
+   "Tz6RQsxGtqvZXMVqogZX7V5ayZdiTZGbLU",
+   "TMEevemVcZm8JGn1avozyoaiYo7UM6zSkp"
+  ],
+  "victims_via_exchange": [
+   "TE82m5zNrdCBpLPBsoqWtnA2F88uMnK3ZY",
+   "TjkBBR9qjrve4TnEKHkimzLVnKqp6JsuWg",
+   "T6atTh3YTLdcuTz2NmTogUVdv1waE82esR"
+  ],
+  "victim_tx_example": "9a10c487cb213d0814a76e9ecc801b29623a71f41ec03535a8fe028e2d8fa29c",
+  "chain": "tron",
+  "synthetic": true,
+  "roles_ground_truth": {
+   "collector": "TScamZFMmaJ3NDw9ycmRPSbWDAXojLU1CD",
+   "drops": [
+    "Tr5v9ZCoHzagiqUNh4mRjL6B4wXcJuYzDp",
+    "TdrGfPXHos9p9j1trqbNzVFsxuqW7rKZ6b",
+    "TyjRWy7GbvpCFGWoG5XfY8kXxeVHbSqzqp",
+    "TY8G1Kko4NatxMtxdt6uUPPHaSkKNHUib3",
+    "TyQVLCfC9sbjRMowfTsU9zvNzijSsLGPMA"
+   ],
+   "consolidation": "TXGKuVBpNRYEGnZFYECWh4CM4bCGMsPtEt",
+   "peel": "TZJAA3oj4BzpQL36QoNXfVxWYVrdz4aAHM",
+   "poison": "TScamJMaLc6tXWxCjW4f4hiN1FUjaLU1CD"
+  },
+  "tagline": "12 потерпевших → сборщик → 5 дропов → биржи, обменник, миксер, мост",
+  "difficulty": "базовый",
+  "tags": [
+   "TRON",
+   "USDT TRC-20",
+   "P2P-скам",
+   "дропы"
+  ],
+  "noise": [
+   "address poisoning",
+   "старая операция дропа",
+   "депозит биржи с посторонними",
+   "высокочастотный сервис",
+   "выводы потерпевших с биржи"
+  ]
+ },
+ "labels": {
+  "TRPtbq211pH1oyoYM6QWDesxz8rZ5p1fES": {
+   "label": "Биржа A — горячий кошелёк",
+   "type": "exchange",
+   "total_tx": 1840221,
+   "public": true
+  },
+  "TB9GMhSjeWWC7zr6rW22fg18gQ66Uni8WM": {
+   "label": "Биржа A — депозитный адрес клиента",
+   "type": "exchange_deposit",
+   "total_tx": 412,
+   "exchange": "Биржа A"
+  },
+  "Tm8sTDSZkyvZkrjtkiTYrKjdc5mopE8VVF": {
+   "label": "Биржа B — депозитный адрес клиента",
+   "type": "exchange_deposit",
+   "total_tx": 96,
+   "exchange": "Биржа B"
+  },
+  "ToYDu5eusBcSR6YDvvPxXz7tjtYAHggUno": {
+   "label": "P2P-обменник «CashFlow» (вымышл.)",
+   "type": "otc",
+   "total_tx": 23118
+  },
+  "Tsyqooz1LQ5avMEdtLQba9sePFSVg1W5nJ": {
+   "label": "Сервис смешивания «Blender-T» (вымышл.)",
+   "type": "mixer",
+   "total_tx": 98310
+  },
+  "T9mCWeBFgP3H8GdX8q99RzZmEnSpXcEJwd": {
+   "label": "Кросс-чейн мост TRON→ETH (вымышл.)",
+   "type": "bridge",
+   "total_tx": 501004
+  },
+  "TGcKAjLNZstz1hunLY2rJ58PstQgUPB6qz": {
+   "label": "",
+   "type": "unknown",
+   "total_tx": 7412
+  },
+  "TScamZFMmaJ3NDw9ycmRPSbWDAXojLU1CD": {
+   "label": "",
+   "type": "unknown"
+  }
+ },
+ "txs": [
+  {
+   "hash": "c3fa2fa559f6c42dc55b366e55f82f91be9d017d4357752d2abe3936fbe1002c",
+   "from": "TzwjmgCgzcTqkZzrkutC9X7a3cKEVC6nGu",
+   "to": "TB9GMhSjeWWC7zr6rW22fg18gQ66Uni8WM",
+   "amount": 534,
+   "ts": "2026-11-20 07:00:00"
+  },
+  {
+   "hash": "579f799ce799b9eb1823f84731058fcaf362b5fc35f01e32367eb918d2eaab3f",
+   "from": "Tr5v9ZCoHzagiqUNh4mRjL6B4wXcJuYzDp",
+   "to": "Tby67qHu94Sp3n3vk15Jrp2vxWbaSMAwPi",
+   "amount": 300,
+   "ts": "2026-11-20 07:24:04"
+  },
+  {
+   "hash": "1411b11e6efe2b97e7b6080ba275225aa13fa0b25c2b00a439bf865cbea1eb45",
+   "from": "TtENasb2HCTp6pz2BD3Gtop6ApShWkKF7J",
+   "to": "TGcKAjLNZstz1hunLY2rJ58PstQgUPB6qz",
+   "amount": 173,
+   "ts": "2026-11-20 09:00:00"
+  },
+  {
+   "hash": "26ce6d635c48c5c506a0e9b8abe745be7075c9f5f85cdb6c57204f3ce3776230",
+   "from": "TEhMxThcfjUd1pggAUYyZprboh8bwBDWfk",
+   "to": "TGcKAjLNZstz1hunLY2rJ58PstQgUPB6qz",
+   "amount": 366,
+   "ts": "2026-11-20 09:00:00"
+  },
+  {
+   "hash": "463fb98cd4500263e953261bd89c1997adf575dd3d5facbef938ad8665c92f97",
+   "from": "TRPtbq211pH1oyoYM6QWDesxz8rZ5p1fES",
+   "to": "Tfk2VcbT7jUdAsRBaYzuVGRjo1apyEtmhk",
+   "amount": 1505,
+   "ts": "2026-11-20 09:39:00"
+  },
+  {
+   "hash": "9a10c487cb213d0814a76e9ecc801b29623a71f41ec03535a8fe028e2d8fa29c",
+   "from": "Tfk2VcbT7jUdAsRBaYzuVGRjo1apyEtmhk",
+   "to": "TScamZFMmaJ3NDw9ycmRPSbWDAXojLU1CD",
+   "amount": 1500,
+   "ts": "2026-11-20 11:39:00"
+  },
+  {
+   "hash": "59ce1698d4ff52036592eb29bddcfeba03aaceedbb849c127c3df329ec265c42",
+   "from": "Txtm9nhmaeAPk8GwnRaM7bzW7ftvzPUWYM",
+   "to": "TGcKAjLNZstz1hunLY2rJ58PstQgUPB6qz",
+   "amount": 218,
+   "ts": "2026-11-20 14:00:00"
+  },
+  {
+   "hash": "a9472fd55162e6f61badf98f8643d3b4861275229f77fcabf71959110d673dbd",
+   "from": "TvwvupGQTpUVqVSCZvUiB1qVtjCEnJk5Tz",
+   "to": "TGcKAjLNZstz1hunLY2rJ58PstQgUPB6qz",
+   "amount": 28,
+   "ts": "2026-11-20 14:00:00"
+  },
+  {
+   "hash": "e18f5ef204da7a2981f3b89e7841e16cf87670826c1914f5af039fe0c3c46b58",
+   "from": "TRPtbq211pH1oyoYM6QWDesxz8rZ5p1fES",
+   "to": "T9dfFVQ63Qa5hqHtN8TFZvtY792Pq2RiHz",
+   "amount": 2305,
+   "ts": "2026-11-20 16:57:00"
+  },
+  {
+   "hash": "3f953c77939c14c343823cc9b38206b2214a4bfdd802a97e8b8ca3e68ec921dc",
+   "from": "T9dfFVQ63Qa5hqHtN8TFZvtY792Pq2RiHz",
+   "to": "TScamZFMmaJ3NDw9ycmRPSbWDAXojLU1CD",
+   "amount": 2300,
+   "ts": "2026-11-20 18:57:00"
+  },
+  {
+   "hash": "16b2f3b95742ff19b654a946672638e2985e641535212687a29c59e71c00ccb1",
+   "from": "T2BwUovdLvGNtGMoE4sP9dQKq4XGFSVQCR",
+   "to": "TGcKAjLNZstz1hunLY2rJ58PstQgUPB6qz",
+   "amount": 263,
+   "ts": "2026-11-20 23:00:00"
+  },
+  {
+   "hash": "7c46ccd53472fa88842b3f48557b2b70dc626768bffd11cb6d94056ad0fd91b8",
+   "from": "THaWPVTirGDkDrjLR8X7grBjME9JgCCJoq",
+   "to": "TGcKAjLNZstz1hunLY2rJ58PstQgUPB6qz",
+   "amount": 348,
+   "ts": "2026-11-21 01:00:00"
+  },
+  {
+   "hash": "862c92f8a19aecd15cc1c3c55577cb648a67d4c8f5c7a2fafc4f171c36524299",
+   "from": "TRPtbq211pH1oyoYM6QWDesxz8rZ5p1fES",
+   "to": "TScamZFMmaJ3NDw9ycmRPSbWDAXojLU1CD",
+   "amount": 9800,
+   "ts": "2026-11-21 02:49:00"
+  },
+  {
+   "hash": "dd3f6e63e2d1d4622fc10fc0f770500b314faff597a680b189fef03f45465148",
+   "from": "TScamZFMmaJ3NDw9ycmRPSbWDAXojLU1CD",
+   "to": "Tr5v9ZCoHzagiqUNh4mRjL6B4wXcJuYzDp",
+   "amount": 4970,
+   "ts": "2026-11-21 03:24:04"
+  },
+  {
+   "hash": "e8bb614d2beb9a6ddf32b802cc4c072e83bd9b8233a8b3f26ead6b737d80fe80",
+   "from": "TScamZFMmaJ3NDw9ycmRPSbWDAXojLU1CD",
+   "to": "TdrGfPXHos9p9j1trqbNzVFsxuqW7rKZ6b",
+   "amount": 4990,
+   "ts": "2026-11-21 03:26:36"
+  },
+  {
+   "hash": "c9c3dd053bb3187efcc35081eff17b8c3f46af419a83625c2956eb4e3dc9a1eb",
+   "from": "TScamZFMmaJ3NDw9ycmRPSbWDAXojLU1CD",
+   "to": "TyjRWy7GbvpCFGWoG5XfY8kXxeVHbSqzqp",
+   "amount": 3640.0,
+   "ts": "2026-11-21 03:28:03"
+  },
+  {
+   "hash": "b2be0da2275fcb2d01f14d77817cb7e3ac5ce97c1a3fb384f2af7befc7e5f92c",
+   "from": "Tr5v9ZCoHzagiqUNh4mRjL6B4wXcJuYzDp",
+   "to": "TXGKuVBpNRYEGnZFYECWh4CM4bCGMsPtEt",
+   "amount": 4870.6,
+   "ts": "2026-11-21 06:09:29"
+  },
+  {
+   "hash": "ccb3f2736362b45a8f063b0b65c5c8227e9824e56c69e4c3d3d07e41b30a7617",
+   "from": "Tr5v9ZCoHzagiqUNh4mRjL6B4wXcJuYzDp",
+   "to": "Tm8sTDSZkyvZkrjtkiTYrKjdc5mopE8VVF",
+   "amount": 99.4,
+   "ts": "2026-11-21 06:11:29"
+  },
+  {
+   "hash": "50f27f12f1ca81be1597c9f1ccc1b7a7ae2731ff59d9efb48895778c7abda825",
+   "from": "TdrGfPXHos9p9j1trqbNzVFsxuqW7rKZ6b",
+   "to": "TXGKuVBpNRYEGnZFYECWh4CM4bCGMsPtEt",
+   "amount": 4491.0,
+   "ts": "2026-11-21 06:35:42"
+  },
+  {
+   "hash": "60c3814880fba28afaf4baff9f5be35fc881295959fe5bfe78b7640d925b2ea2",
+   "from": "TdrGfPXHos9p9j1trqbNzVFsxuqW7rKZ6b",
+   "to": "TGcKAjLNZstz1hunLY2rJ58PstQgUPB6qz",
+   "amount": 499.0,
+   "ts": "2026-11-21 06:42:42"
+  },
+  {
+   "hash": "1fd06a8784dba707330fab3041f36aba662c25452aaac86c7aff93f3860f64a2",
+   "from": "TyjRWy7GbvpCFGWoG5XfY8kXxeVHbSqzqp",
+   "to": "Tsyqooz1LQ5avMEdtLQba9sePFSVg1W5nJ",
+   "amount": 3640.0,
+   "ts": "2026-11-21 07:58:21"
+  },
+  {
+   "hash": "cd42f2501def6853854182fd5bae34745f84ed0d50182fcf7597ee447e07f875",
+   "from": "TRPtbq211pH1oyoYM6QWDesxz8rZ5p1fES",
+   "to": "TP2XyHPuPAD5yY2JkjUT1afZgkNwDZZaYv",
+   "amount": 4205,
+   "ts": "2026-11-21 13:33:00"
+  },
+  {
+   "hash": "858a67c113987efbaeae653a29d58cbb124d6e6015838006acbe95ccf4b60829",
+   "from": "TP2XyHPuPAD5yY2JkjUT1afZgkNwDZZaYv",
+   "to": "TScamZFMmaJ3NDw9ycmRPSbWDAXojLU1CD",
+   "amount": 4200,
+   "ts": "2026-11-21 15:33:00"
+  },
+  {
+   "hash": "0803728e046fc3333353cf485294dfbe841d6b50f55c2759ab1e592ee192d7d0",
+   "from": "TRkhsUKfshLJb3eFjd1XFt9mMmLgdis7sB",
+   "to": "TB9GMhSjeWWC7zr6rW22fg18gQ66Uni8WM",
+   "amount": 2313,
+   "ts": "2026-11-21 16:00:00"
+  },
+  {
+   "hash": "f50b1eeba142f87a5c71443d719635435e0e2cc5945d41a6f5b18d73999a26a3",
+   "from": "TNgXyLboVQjb2aHsSAoYsm33Kr8JoNWR1g",
+   "to": "TB9GMhSjeWWC7zr6rW22fg18gQ66Uni8WM",
+   "amount": 1188,
+   "ts": "2026-11-21 17:00:00"
+  },
+  {
+   "hash": "e79dedcca427a04bd9e0035ce750ec623224ded7c207e6f8e4f653dbf762b4c9",
+   "from": "TcUXeDvr2kAqYJyTddrPA5F5kt3ejTRpbE",
+   "to": "TB9GMhSjeWWC7zr6rW22fg18gQ66Uni8WM",
+   "amount": 2162,
+   "ts": "2026-11-21 21:00:00"
+  },
+  {
+   "hash": "53148e7d722164ea65a0be7fb8e92219829aac0b8d010d3f6e16ef1026a306a4",
+   "from": "TEG9JfTZ4XBCvfJ4TBNutzLzLnLzN2ZPqN",
+   "to": "TGcKAjLNZstz1hunLY2rJ58PstQgUPB6qz",
+   "amount": 191,
+   "ts": "2026-11-21 23:00:00"
+  },
+  {
+   "hash": "43cd95e77eac7ff83f4dcdf8374fbfda553d0a92527b763c3890b8104b4c711f",
+   "from": "TpQGZXo74u3KpDkJGP1StGpxo8HR8rQ6rB",
+   "to": "TB9GMhSjeWWC7zr6rW22fg18gQ66Uni8WM",
+   "amount": 2263,
+   "ts": "2026-11-22 01:00:00"
+  },
+  {
+   "hash": "69b1e289f3865dbc393a944846aa3f8590ab92102f023aa7270de3651c9bf487",
+   "from": "TRPtbq211pH1oyoYM6QWDesxz8rZ5p1fES",
+   "to": "TtgYfCLdbGhF5f45kMjUu9x9ns4X1pC2N3",
+   "amount": 3105,
+   "ts": "2026-11-22 01:44:00"
+  },
+  {
+   "hash": "c23ff30edb76dd02c07bf5081bbaeceb028accdf7e15379fbdc90726fb02ba41",
+   "from": "TiAb45P6bH2mGshdhyeEVse71xtq2CA3r2",
+   "to": "TB9GMhSjeWWC7zr6rW22fg18gQ66Uni8WM",
+   "amount": 698,
+   "ts": "2026-11-22 03:00:00"
+  },
+  {
+   "hash": "abf0d1edc6bbad41c74b7c680915e2ad73da4b9010f67314d03432f6c657c0ea",
+   "from": "TtgYfCLdbGhF5f45kMjUu9x9ns4X1pC2N3",
+   "to": "TScamZFMmaJ3NDw9ycmRPSbWDAXojLU1CD",
+   "amount": 3100,
+   "ts": "2026-11-22 03:44:00"
+  },
+  {
+   "hash": "813f26eff295916be5ead8dab4c416db2e70a12bf13c4686f2ad4471f48fbd31",
+   "from": "TKML1A2WYZyaCYynhaU8WbCuucJmn3teK1",
+   "to": "TB9GMhSjeWWC7zr6rW22fg18gQ66Uni8WM",
+   "amount": 2281,
+   "ts": "2026-11-22 07:00:00"
+  },
+  {
+   "hash": "4c4db5595fe283628c386ee6af78f4d435f5ae4ffe2853411098193abdd13b25",
+   "from": "TScamJMaLc6tXWxCjW4f4hiN1FUjaLU1CD",
+   "to": "TScamZFMmaJ3NDw9ycmRPSbWDAXojLU1CD",
+   "amount": 0.01,
+   "ts": "2026-11-22 09:00:00"
+  },
+  {
+   "hash": "45f1a81b78a6e8cbd8d3e90bce1aee7342be0a8c349a333b8f22093ce48c62e0",
+   "from": "TN8MSXLdaivVXs7iJzrVmapX5gsb3KzNBR",
+   "to": "TB9GMhSjeWWC7zr6rW22fg18gQ66Uni8WM",
+   "amount": 2061,
+   "ts": "2026-11-22 11:00:00"
+  },
+  {
+   "hash": "1b26b812cb80c9fc61890ac91bd8f26ce1857a930fe6701c9589ab48d7758eaa",
+   "from": "TRPtbq211pH1oyoYM6QWDesxz8rZ5p1fES",
+   "to": "Tme6cJZXQ2Yc3g9LnM3FVUYpRNMQsG3QNx",
+   "amount": 6005,
+   "ts": "2026-11-22 11:34:00"
+  },
+  {
+   "hash": "131dfbf111327aed3d178c96f5ebc41975d8f8bc73f09d85d66559c83b28ac7c",
+   "from": "TM2mi7tnPSYjnH7rapfDU4dscZtnh2cUs5",
+   "to": "TGcKAjLNZstz1hunLY2rJ58PstQgUPB6qz",
+   "amount": 120,
+   "ts": "2026-11-22 13:00:00"
+  },
+  {
+   "hash": "d54563c047896ff1ce9dd5226b25938dc28c2961cfeb57168d5329b540dc2e2c",
+   "from": "Tme6cJZXQ2Yc3g9LnM3FVUYpRNMQsG3QNx",
+   "to": "TScamZFMmaJ3NDw9ycmRPSbWDAXojLU1CD",
+   "amount": 6000,
+   "ts": "2026-11-22 13:34:00"
+  },
+  {
+   "hash": "94e9bb9ef60a03b9d421e9102cb49dc693c0fe9420dceaf1419988c26bfbb311",
+   "from": "TScamZFMmaJ3NDw9ycmRPSbWDAXojLU1CD",
+   "to": "TY8G1Kko4NatxMtxdt6uUPPHaSkKNHUib3",
+   "amount": 4950,
+   "ts": "2026-11-22 14:57:06"
+  },
+  {
+   "hash": "9ce648a5ecadfcc2b294bf47282dbfd46665f89d392fd7397714cb7811236df3",
+   "from": "TScamZFMmaJ3NDw9ycmRPSbWDAXojLU1CD",
+   "to": "TyQVLCfC9sbjRMowfTsU9zvNzijSsLGPMA",
+   "amount": 4950,
+   "ts": "2026-11-22 14:59:34"
+  },
+  {
+   "hash": "e1f2b4543a5557c862119548603952718b3263c9395ac713365fd52ae6b988fa",
+   "from": "TScamZFMmaJ3NDw9ycmRPSbWDAXojLU1CD",
+   "to": "Tr5v9ZCoHzagiqUNh4mRjL6B4wXcJuYzDp",
+   "amount": 3400.0,
+   "ts": "2026-11-22 15:01:07"
+  },
+  {
+   "hash": "290f9e38e91e7523b81d9cc69b9d7601deb13a2ecc7b004b5b29db0ef2daa2e8",
+   "from": "T9Q4iPHmb5rdTu36tHTobj2QrUQ4sk2RQ8",
+   "to": "TB9GMhSjeWWC7zr6rW22fg18gQ66Uni8WM",
+   "amount": 2368,
+   "ts": "2026-11-22 17:00:00"
+  },
+  {
+   "hash": "e2ea89bf27f87fe43233930dee6c72efba632ac6ed74cf8a171b030614b8ff10",
+   "from": "TRPtbq211pH1oyoYM6QWDesxz8rZ5p1fES",
+   "to": "TScamZFMmaJ3NDw9ycmRPSbWDAXojLU1CD",
+   "amount": 2750,
+   "ts": "2026-11-22 21:29:00"
+  },
+  {
+   "hash": "6671b934ff7df4a9bec07d23cfde60e543629e9dae6f84bc54f1fe0da30c1df3",
+   "from": "TRPtbq211pH1oyoYM6QWDesxz8rZ5p1fES",
+   "to": "TTsfmQPM4uEtikVaoHgdQWyGEeiHZK7aYc",
+   "amount": 5005,
+   "ts": "2026-11-23 02:51:00"
+  },
+  {
+   "hash": "f237e5729c7666eacd5b3e435ea2d7de4cf310b7566a8662c2b24bd714c4553e",
+   "from": "TNmvKGPoLKryn6DF3zWcZbpJzJunBfmq4F",
+   "to": "TGcKAjLNZstz1hunLY2rJ58PstQgUPB6qz",
+   "amount": 56,
+   "ts": "2026-11-23 03:00:00"
+  },
+  {
+   "hash": "1fb22c7db9011ec99b938b40e3fa36180e7960f2375d35d25cc6a0fc693bd5b8",
+   "from": "TTsfmQPM4uEtikVaoHgdQWyGEeiHZK7aYc",
+   "to": "TScamZFMmaJ3NDw9ycmRPSbWDAXojLU1CD",
+   "amount": 5000,
+   "ts": "2026-11-23 04:51:00"
+  },
+  {
+   "hash": "a939a48a21323830e077c637526691ad5c4334a857e2dd56c1a54f208b05ef93",
+   "from": "Tr5v9ZCoHzagiqUNh4mRjL6B4wXcJuYzDp",
+   "to": "TXGKuVBpNRYEGnZFYECWh4CM4bCGMsPtEt",
+   "amount": 3332.0,
+   "ts": "2026-11-23 06:04:51"
+  },
+  {
+   "hash": "25e57301d58b048609e82bfbcd359a7c145b24b668519c51c9ac7e870b136b77",
+   "from": "Tr5v9ZCoHzagiqUNh4mRjL6B4wXcJuYzDp",
+   "to": "Tm8sTDSZkyvZkrjtkiTYrKjdc5mopE8VVF",
+   "amount": 68.0,
+   "ts": "2026-11-23 06:08:51"
+  },
+  {
+   "hash": "3256a2e9383671165943113e8042a3d0eb0af603f1dd75fb81c3960bf1cc7371",
+   "from": "TY8G1Kko4NatxMtxdt6uUPPHaSkKNHUib3",
+   "to": "T9mCWeBFgP3H8GdX8q99RzZmEnSpXcEJwd",
+   "amount": 4950,
+   "ts": "2026-11-23 06:15:07"
+  },
+  {
+   "hash": "52a0df8dbb66f2bf04b4ea8e4281f476feb1a583b3cab9ef48f75b0515b3604b",
+   "from": "TyQVLCfC9sbjRMowfTsU9zvNzijSsLGPMA",
+   "to": "ToYDu5eusBcSR6YDvvPxXz7tjtYAHggUno",
+   "amount": 4207.5,
+   "ts": "2026-11-23 06:36:23"
+  },
+  {
+   "hash": "172c71ada0899bec737cd26d55c2edaef99a3412c1a6d9a881b828a80432e671",
+   "from": "TyQVLCfC9sbjRMowfTsU9zvNzijSsLGPMA",
+   "to": "TZJAA3oj4BzpQL36QoNXfVxWYVrdz4aAHM",
+   "amount": 742.5,
+   "ts": "2026-11-23 06:39:23"
+  },
+  {
+   "hash": "9d2c1bbd1436847cf3039247205d550b83b3bd22c86ebb35a9b5b6bc34fe1d5f",
+   "from": "TgwRcVXy5fNhGKb5nK9jh4hc4fRCggX8GP",
+   "to": "TGcKAjLNZstz1hunLY2rJ58PstQgUPB6qz",
+   "amount": 252,
+   "ts": "2026-11-23 10:00:00"
+  },
+  {
+   "hash": "2b33bafd16797eba425a4fcbbca5c121edf1bb4b88cc3f054c14df711e661570",
+   "from": "TiSwTE5sj2DAmLgXr2oh5HJtBFHVDFFXyt",
+   "to": "TGcKAjLNZstz1hunLY2rJ58PstQgUPB6qz",
+   "amount": 445,
+   "ts": "2026-11-23 11:00:00"
+  },
+  {
+   "hash": "20d8f175683c5061202bb832729527aa7828ff1f2b0f561bfd98f47f3d8c43eb",
+   "from": "ToQy97aPunaAbmPmrGaMMYTTrKN4ZEUbGR",
+   "to": "TGcKAjLNZstz1hunLY2rJ58PstQgUPB6qz",
+   "amount": 350,
+   "ts": "2026-11-23 14:00:00"
+  },
+  {
+   "hash": "3a5e68bc97e34869a18135e8844fc20f9799e0da2d6f3ade2591b8899db9e946",
+   "from": "TRPtbq211pH1oyoYM6QWDesxz8rZ5p1fES",
+   "to": "TeQ4HpnmbsxRHXbpwmLpJDmsy6HSuHmXJ7",
+   "amount": 1805,
+   "ts": "2026-11-23 16:40:00"
+  },
+  {
+   "hash": "ad284fd71895d708cb7d3d78eb2aafc180af2064cba38b3bf7b1a391b346b1df",
+   "from": "TeQ4HpnmbsxRHXbpwmLpJDmsy6HSuHmXJ7",
+   "to": "TScamZFMmaJ3NDw9ycmRPSbWDAXojLU1CD",
+   "amount": 1800,
+   "ts": "2026-11-23 18:40:00"
+  },
+  {
+   "hash": "29fa02c4b4dd04449db727086261e2625fc15285aaec51078bb0221b34d40028",
+   "from": "TScamZFMmaJ3NDw9ycmRPSbWDAXojLU1CD",
+   "to": "TdrGfPXHos9p9j1trqbNzVFsxuqW7rKZ6b",
+   "amount": 4970,
+   "ts": "2026-11-23 19:02:29"
+  },
+  {
+   "hash": "a4a7cfa11defe2fefe434dd60e06096cc989198e1ead1ddffa9032dfcfb10b61",
+   "from": "TScamZFMmaJ3NDw9ycmRPSbWDAXojLU1CD",
+   "to": "TyjRWy7GbvpCFGWoG5XfY8kXxeVHbSqzqp",
+   "amount": 4580.0,
+   "ts": "2026-11-23 19:03:26"
+  },
+  {
+   "hash": "4b6bdae026b2bcd98e0152930f664964881a37cb93a092cf2e2e0892844e0ca6",
+   "from": "T9LCjR98dftCuRgS9KjoTXCpwkt3sXw717",
+   "to": "TGcKAjLNZstz1hunLY2rJ58PstQgUPB6qz",
+   "amount": 410,
+   "ts": "2026-11-23 21:00:00"
+  },
+  {
+   "hash": "82a29a53ee167e6797631cdc74282b56eaa2f7b941e8de362616afbae225012b",
+   "from": "TRPtbq211pH1oyoYM6QWDesxz8rZ5p1fES",
+   "to": "TScamZFMmaJ3NDw9ycmRPSbWDAXojLU1CD",
+   "amount": 7400,
+   "ts": "2026-11-24 03:07:00"
+  },
+  {
+   "hash": "8ae1e7989c033992fefed860679950221a3aaffa438ee12367cd7e75bfe841f4",
+   "from": "TdrGfPXHos9p9j1trqbNzVFsxuqW7rKZ6b",
+   "to": "TXGKuVBpNRYEGnZFYECWh4CM4bCGMsPtEt",
+   "amount": 4473.0,
+   "ts": "2026-11-24 06:08:09"
+  },
+  {
+   "hash": "932f5eba61696c0d9fbd47963adb7a216041954a968bba1cc7b05ba9abc2d137",
+   "from": "TyjRWy7GbvpCFGWoG5XfY8kXxeVHbSqzqp",
+   "to": "Tsyqooz1LQ5avMEdtLQba9sePFSVg1W5nJ",
+   "amount": 4580.0,
+   "ts": "2026-11-24 06:11:45"
+  },
+  {
+   "hash": "57c794deeaf79af7e5e5eacc0b700786f2b171411352f08aebfd86d4851a6a5b",
+   "from": "TdrGfPXHos9p9j1trqbNzVFsxuqW7rKZ6b",
+   "to": "TGcKAjLNZstz1hunLY2rJ58PstQgUPB6qz",
+   "amount": 497.0,
+   "ts": "2026-11-24 06:14:09"
+  },
+  {
+   "hash": "661a74aac758c2b5c9cc97ddc61c8179b4326d6eb9628e49a2997f80081c6bc0",
+   "from": "TRPtbq211pH1oyoYM6QWDesxz8rZ5p1fES",
+   "to": "Tz6RQsxGtqvZXMVqogZX7V5ayZdiTZGbLU",
+   "amount": 3605,
+   "ts": "2026-11-24 11:45:00"
+  },
+  {
+   "hash": "0d395d4f145d1e57df49f07861bfc3ee493c5cb15741604ac08318b99dbabc2f",
+   "from": "TbG6LohMWD1nLnVAoY3c76JtbQ7nKWRGf9",
+   "to": "TGcKAjLNZstz1hunLY2rJ58PstQgUPB6qz",
+   "amount": 337,
+   "ts": "2026-11-24 13:00:00"
+  },
+  {
+   "hash": "328fd142a8a4cf01bafef17f1753f4611921c69ff9361372e0b8a56195a977c8",
+   "from": "Tz6RQsxGtqvZXMVqogZX7V5ayZdiTZGbLU",
+   "to": "TScamZFMmaJ3NDw9ycmRPSbWDAXojLU1CD",
+   "amount": 3600,
+   "ts": "2026-11-24 13:45:00"
+  },
+  {
+   "hash": "b08ed4f1ad6de862c07fa607f99fb26315f2646c884cd8e73bf1b3859035d83c",
+   "from": "TxP9STZsDzxVNu2jJXuXhT8UXC5xbdRa2p",
+   "to": "TB9GMhSjeWWC7zr6rW22fg18gQ66Uni8WM",
+   "amount": 201,
+   "ts": "2026-11-24 14:00:00"
+  },
+  {
+   "hash": "3e8e42e505573dcee8f7849bde027bdb302043e2981703553ce7ce522a909aa8",
+   "from": "TmMBwkRaP3z6wFHwEiy41bvxZsrotdcgr7",
+   "to": "TGcKAjLNZstz1hunLY2rJ58PstQgUPB6qz",
+   "amount": 334,
+   "ts": "2026-11-24 14:00:00"
+  },
+  {
+   "hash": "f8380c6ca1ab0a770127df564be10bc3a6066a5a899b0eadd9f94e82f45dc181",
+   "from": "TGB3vmC1eBimh6vTuzf5SQdgcfAzf2ed3S",
+   "to": "TB9GMhSjeWWC7zr6rW22fg18gQ66Uni8WM",
+   "amount": 1617,
+   "ts": "2026-11-24 16:00:00"
+  },
+  {
+   "hash": "ef2ec792d9cec3f460b51a42568d858fd998f8ef1c99d13ef0c2760850e6c1e8",
+   "from": "TNXbbpp5of7vNMsM3Mde2ycoHpzBSDnXBd",
+   "to": "TGcKAjLNZstz1hunLY2rJ58PstQgUPB6qz",
+   "amount": 324,
+   "ts": "2026-11-24 16:00:00"
+  },
+  {
+   "hash": "be9b60981867732ace57fd587e47b88167364200cc00910236bc4c28a4a746fd",
+   "from": "TjUGKm8Yk1PzPEXUGk1a66Q7pHNXHWRWeR",
+   "to": "TGcKAjLNZstz1hunLY2rJ58PstQgUPB6qz",
+   "amount": 246,
+   "ts": "2026-11-24 18:00:00"
+  },
+  {
+   "hash": "0cd5f033d760de186a6f711e6ffb3c3cc6aee370751915c71efca4fa7ed51150",
+   "from": "T3pmvCRnhJSjq1jTW7QHKpbKLNKtKkX419",
+   "to": "TGcKAjLNZstz1hunLY2rJ58PstQgUPB6qz",
+   "amount": 290,
+   "ts": "2026-11-24 20:00:00"
+  },
+  {
+   "hash": "704805dcaac0f687f515b98f323a8af4ba781223236bc3c14de63f76a483758f",
+   "from": "TRPtbq211pH1oyoYM6QWDesxz8rZ5p1fES",
+   "to": "TMEevemVcZm8JGn1avozyoaiYo7UM6zSkp",
+   "amount": 2905,
+   "ts": "2026-11-24 22:24:00"
+  },
+  {
+   "hash": "81f6fc3136170233bb8ad1c41ebc20605c39f1ae54639bad4c278e0309fad357",
+   "from": "TehcQph4E1niMpWa7WhuiX4Fnuqhbudwrs",
+   "to": "TB9GMhSjeWWC7zr6rW22fg18gQ66Uni8WM",
+   "amount": 2419,
+   "ts": "2026-11-25 00:00:00"
+  },
+  {
+   "hash": "7ad49917b5eb42521b7100bed42eaa05f52fa1f0e4f98d966865be7315164a27",
+   "from": "TMEevemVcZm8JGn1avozyoaiYo7UM6zSkp",
+   "to": "TScamZFMmaJ3NDw9ycmRPSbWDAXojLU1CD",
+   "amount": 2900,
+   "ts": "2026-11-25 00:24:00"
+  },
+  {
+   "hash": "1f1a6c211cf830594e42f931621b2411dc338fe26c186a250a14123ba5480245",
+   "from": "TScamZFMmaJ3NDw9ycmRPSbWDAXojLU1CD",
+   "to": "TY8G1Kko4NatxMtxdt6uUPPHaSkKNHUib3",
+   "amount": 4950,
+   "ts": "2026-11-25 01:24:00"
+  },
+  {
+   "hash": "df198701bd5e22acb5e74947fa524e00ecdf8c12621e35857373d8f895df6598",
+   "from": "TScamZFMmaJ3NDw9ycmRPSbWDAXojLU1CD",
+   "to": "TyQVLCfC9sbjRMowfTsU9zvNzijSsLGPMA",
+   "amount": 3900,
+   "ts": "2026-11-25 01:26:02"
+  },
+  {
+   "hash": "9dc0aeaa67d6bbae2d4d91d04ea973ee8bd7185ee411ebcf19f4da152b1bd369",
+   "from": "TScamZFMmaJ3NDw9ycmRPSbWDAXojLU1CD",
+   "to": "Tr5v9ZCoHzagiqUNh4mRjL6B4wXcJuYzDp",
+   "amount": 4990,
+   "ts": "2026-11-25 01:26:50"
+  },
+  {
+   "hash": "07674a01297cb38b684f9d9c579e3aa28cb9c0ec1101466d094dde6a3e6127e4",
+   "from": "TAUb4HEEkgyhme15ndfUavZwmp2MA6SzxN",
+   "to": "TGcKAjLNZstz1hunLY2rJ58PstQgUPB6qz",
+   "amount": 88,
+   "ts": "2026-11-25 04:00:00"
+  },
+  {
+   "hash": "56a425e8ff3daadfc2ba9c3e9d880af84bf4ddd0e884237c3b2884c9d5eede8d",
+   "from": "TdkwbdHG3Zi9Cpo2izs5p9EFqRUqwdLnZ4",
+   "to": "TGcKAjLNZstz1hunLY2rJ58PstQgUPB6qz",
+   "amount": 476,
+   "ts": "2026-11-25 05:00:00"
+  },
+  {
+   "hash": "5441565324ba22187956a7f081fe82984012ef4b4648ecd4b8c4f90aec405e0c",
+   "from": "TyQVLCfC9sbjRMowfTsU9zvNzijSsLGPMA",
+   "to": "ToYDu5eusBcSR6YDvvPxXz7tjtYAHggUno",
+   "amount": 3315.0,
+   "ts": "2026-11-25 06:21:27"
+  },
+  {
+   "hash": "018b16338c720d2df378e5d72a06f1b8d63eb86a80498afcbaecaeb423b5fde0",
+   "from": "TY8G1Kko4NatxMtxdt6uUPPHaSkKNHUib3",
+   "to": "T9mCWeBFgP3H8GdX8q99RzZmEnSpXcEJwd",
+   "amount": 4950,
+   "ts": "2026-11-25 06:23:32"
+  },
+  {
+   "hash": "39d2e8c7f2e307b451b4db5ce3b3e8390519b3cc4d142a2a06c2b09cbadc17b4",
+   "from": "TyQVLCfC9sbjRMowfTsU9zvNzijSsLGPMA",
+   "to": "TZJAA3oj4BzpQL36QoNXfVxWYVrdz4aAHM",
+   "amount": 585.0,
+   "ts": "2026-11-25 06:24:27"
+  },
+  {
+   "hash": "313454d317d40fda1553ea4d963ba358fb96197358c2828b4ee7869376c40f57",
+   "from": "Tr5v9ZCoHzagiqUNh4mRjL6B4wXcJuYzDp",
+   "to": "TXGKuVBpNRYEGnZFYECWh4CM4bCGMsPtEt",
+   "amount": 4890.2,
+   "ts": "2026-11-25 06:50:46"
+  },
+  {
+   "hash": "fdbd48ac6fb2f9da7aca8226adbf0d079324018011c43b311376a059a9517311",
+   "from": "Tr5v9ZCoHzagiqUNh4mRjL6B4wXcJuYzDp",
+   "to": "Tm8sTDSZkyvZkrjtkiTYrKjdc5mopE8VVF",
+   "amount": 99.8,
+   "ts": "2026-11-25 06:52:46"
+  },
+  {
+   "hash": "f61cc0edd8e23345da8d792df2231f8f5d87702f4fad2f182d7f399b2713cb8d",
+   "from": "TagJTQ1XjgyhDovoh1jhjY6g5Cdwfy7bfi",
+   "to": "TB9GMhSjeWWC7zr6rW22fg18gQ66Uni8WM",
+   "amount": 2399,
+   "ts": "2026-11-25 07:00:00"
+  },
+  {
+   "hash": "4420a247ccac0e3052d1f83610d9d03b865047e69db6e913a5beff764dc0769e",
+   "from": "TrGDmAK2jjPQPxcJR6thqQsoqyqCpNW2CL",
+   "to": "TB9GMhSjeWWC7zr6rW22fg18gQ66Uni8WM",
+   "amount": 1858,
+   "ts": "2026-11-25 08:00:00"
+  },
+  {
+   "hash": "f38122412d3d8ea4ce3330795ccbe74cc03af8f0da9580c0a0234b16b5f777f7",
+   "from": "TZJAA3oj4BzpQL36QoNXfVxWYVrdz4aAHM",
+   "to": "Tm8sTDSZkyvZkrjtkiTYrKjdc5mopE8VVF",
+   "amount": 1325.5,
+   "ts": "2026-11-25 08:24:27"
+  },
+  {
+   "hash": "ca3d5728c6ffff14d48dda5f27b155bd52527be201f21aa5f7e4329a642dfc7e",
+   "from": "TXGKuVBpNRYEGnZFYECWh4CM4bCGMsPtEt",
+   "to": "TB9GMhSjeWWC7zr6rW22fg18gQ66Uni8WM",
+   "amount": 8822.72,
+   "ts": "2026-11-25 09:50:46"
+  },
+  {
+   "hash": "469ac097a6eaa71d3a7fb61dab455822555a27d4fdff00728b2988e6c0651d9c",
+   "from": "TXGKuVBpNRYEGnZFYECWh4CM4bCGMsPtEt",
+   "to": "TB9GMhSjeWWC7zr6rW22fg18gQ66Uni8WM",
+   "amount": 7719.88,
+   "ts": "2026-11-25 12:14:46"
+  },
+  {
+   "hash": "b4ff8954e17ef6debf62ca99e39a5c7c35e220773278a842e889b9061980398b",
+   "from": "TfH7gdvfgMhga8xhsix2LrXEqtV1cawJCM",
+   "to": "TGcKAjLNZstz1hunLY2rJ58PstQgUPB6qz",
+   "amount": 178,
+   "ts": "2026-11-25 13:00:00"
+  },
+  {
+   "hash": "e3565364e231b4bf3efe85e69e12fbb87d3bfa7aad76449d7314030bf9768b41",
+   "from": "Tsyvc9s2yYZCmJ4zvDeVzPHejU9S9dji18",
+   "to": "TGcKAjLNZstz1hunLY2rJ58PstQgUPB6qz",
+   "amount": 416,
+   "ts": "2026-11-25 14:00:00"
+  },
+  {
+   "hash": "d599a145dd7babd1657f6dbc08d4f4cafad5ac2c5a94e17c68b54193148aa478",
+   "from": "TXGKuVBpNRYEGnZFYECWh4CM4bCGMsPtEt",
+   "to": "TB9GMhSjeWWC7zr6rW22fg18gQ66Uni8WM",
+   "amount": 5513.2,
+   "ts": "2026-11-25 14:21:46"
+  },
+  {
+   "hash": "3bc6d3ba7c7428defdb9637db7c1e7197514bfe86885fd1d910bd7202227ac80",
+   "from": "T1fQYgBcdhwWn7qWqH64tWuiNuVXaMHz3h",
+   "to": "TGcKAjLNZstz1hunLY2rJ58PstQgUPB6qz",
+   "amount": 339,
+   "ts": "2026-11-25 16:00:00"
+  },
+  {
+   "hash": "d787b675ddd8b3b551ad38ad17b8d81bed8ec9099a435e0bfff15009a9843a81",
+   "from": "T3o5NcbhgT841B4vMC2VSyYNsjmPzX7pKC",
+   "to": "TB9GMhSjeWWC7zr6rW22fg18gQ66Uni8WM",
+   "amount": 282,
+   "ts": "2026-11-25 17:00:00"
+  },
+  {
+   "hash": "7e5dfb9b57ac889e02c9a76649cdb7ae7719e2daf64010a8925a0cece0c81734",
+   "from": "TLhYhbcQ5NC5ZA2wAPdRrag1PTyb232sFT",
+   "to": "TGcKAjLNZstz1hunLY2rJ58PstQgUPB6qz",
+   "amount": 362,
+   "ts": "2026-11-25 22:00:00"
+  },
+  {
+   "hash": "7e392b76be6970b1d02bd50220fdc66760315ad1ecf25795e8d9d5ea5144bf8c",
+   "from": "TthqbGCmoMUiZLkfBZUHWbFYj9uDK8i1nZ",
+   "to": "TB9GMhSjeWWC7zr6rW22fg18gQ66Uni8WM",
+   "amount": 1089,
+   "ts": "2026-11-26 13:00:00"
+  },
+  {
+   "hash": "56bd2efc5da696d036dbeef9bb7bf688e5e6fd685691ed9768e4572ba8394e92",
+   "from": "Tv8rFKyf3fcSMGF3RkdBSsUsZBhR1LMKCE",
+   "to": "TB9GMhSjeWWC7zr6rW22fg18gQ66Uni8WM",
+   "amount": 1058,
+   "ts": "2026-11-26 18:00:00"
+  },
+  {
+   "hash": "e821197c0ecb27d27f2d00d589246f49e583a9972961672e737b336b4d01522f",
+   "from": "TQrFQd1ArxabMUEnTcazsdL3jtHx62zM8a",
+   "to": "TB9GMhSjeWWC7zr6rW22fg18gQ66Uni8WM",
+   "amount": 1058,
+   "ts": "2026-11-26 21:00:00"
+  },
+  {
+   "hash": "0d9a1c6e2282918001d968eec97ced33d81ed50b4cb4fae4b290fb8c57aa2473",
+   "from": "T4JNp9GXVS7dwgvn72CBzQfrwHCRBgPGsG",
+   "to": "TB9GMhSjeWWC7zr6rW22fg18gQ66Uni8WM",
+   "amount": 841,
+   "ts": "2026-11-27 02:00:00"
+  },
+  {
+   "hash": "1ba246c4c44ca9c04914ae5665f2396337d43766014080d569277c3c07005c8e",
+   "from": "TcMfs1pDr39KKLw95GiZCjv6Gs13DYKTfc",
+   "to": "TGcKAjLNZstz1hunLY2rJ58PstQgUPB6qz",
+   "amount": 179,
+   "ts": "2026-11-27 03:00:00"
+  },
+  {
+   "hash": "2f047ec64cebd739eb4695dc88a6faea6a53e6bef3e3a217fb0693e92cbedc8a",
+   "from": "TNJu4nWTQhtLCN2o6YU19DH1ckFPDbwmnG",
+   "to": "TB9GMhSjeWWC7zr6rW22fg18gQ66Uni8WM",
+   "amount": 2420,
+   "ts": "2026-11-27 06:00:00"
+  },
+  {
+   "hash": "227ddd7af2abd130a73c54c19e0a045baf1f3a15bb7c227c2b7ade81f4ddbd75",
+   "from": "TdN1MTrqQc3adB1EbDwMwReKZcQKGT6mmg",
+   "to": "TB9GMhSjeWWC7zr6rW22fg18gQ66Uni8WM",
+   "amount": 1160,
+   "ts": "2026-11-27 08:00:00"
+  },
+  {
+   "hash": "6786c21031f3778870c31800c30fd0681d4a4e21e5aa4ec80119faa4716f8c55",
+   "from": "TFz3DuhYQ1TdjbiLePWLPuvjVTRPGcRwEH",
+   "to": "TB9GMhSjeWWC7zr6rW22fg18gQ66Uni8WM",
+   "amount": 2021,
+   "ts": "2026-11-27 08:00:00"
+  },
+  {
+   "hash": "5d6c929bd18fd22691c5873175c162d7302330a028236822ae5f0194e075724d",
+   "from": "TLH9au86TxSkQX8vQ7Wrt9vvMH4YnDwjRP",
+   "to": "TGcKAjLNZstz1hunLY2rJ58PstQgUPB6qz",
+   "amount": 9,
+   "ts": "2026-11-27 12:00:00"
+  },
+  {
+   "hash": "9dff3fc1163679d595814d8a56092f7f0b218baaabec4dafba86cf82ec31b036",
+   "from": "TgY3oXZAg3g5rYiKnCcm5X6AfLimeEkQCH",
+   "to": "TGcKAjLNZstz1hunLY2rJ58PstQgUPB6qz",
+   "amount": 303,
+   "ts": "2026-11-28 04:00:00"
+  },
+  {
+   "hash": "738881ca4d548f3637ed0d0f17d2f3140e78f2005565f3d0ded22ee19f671749",
+   "from": "TiuhKpWrBJJKitmeaU1LBuWGqTJ8QkJuUP",
+   "to": "TB9GMhSjeWWC7zr6rW22fg18gQ66Uni8WM",
+   "amount": 93,
+   "ts": "2026-11-28 05:00:00"
+  },
+  {
+   "hash": "7ff645715a611477ce6026c691468b0d4e73c631e548fc42d80226cba3cd0d0c",
+   "from": "TqsyLy8YppvKgq5L2MN3uWwBthg4ata75n",
+   "to": "TGcKAjLNZstz1hunLY2rJ58PstQgUPB6qz",
+   "amount": 244,
+   "ts": "2026-11-28 06:00:00"
+  },
+  {
+   "hash": "758d5e4b0e5251170eee4b79ab41b311eb4269502458866387f169e2758a1e06",
+   "from": "TiR8W3njDiHVCovWVaxc4yehWozEpTc2Uu",
+   "to": "TGcKAjLNZstz1hunLY2rJ58PstQgUPB6qz",
+   "amount": 238,
+   "ts": "2026-11-28 08:00:00"
+  },
+  {
+   "hash": "a1806f182311e13dfa074724009f623b66b1404b9b17e0cdb4fbf245f71dc853",
+   "from": "TMgn9gZbvEufigUvmsEkk2RxbExtmcKfVz",
+   "to": "TGcKAjLNZstz1hunLY2rJ58PstQgUPB6qz",
+   "amount": 259,
+   "ts": "2026-11-28 09:00:00"
+  },
+  {
+   "hash": "71762fc012855343e58db7402751be9f70e7da7e3f8f0d56a8e86c36f51271e0",
+   "from": "TtkHtiTutsSTewbKsLbqKY8aUJVd5hNGck",
+   "to": "TGcKAjLNZstz1hunLY2rJ58PstQgUPB6qz",
+   "amount": 275,
+   "ts": "2026-11-28 11:00:00"
+  },
+  {
+   "hash": "bc67afc0595583aba726e26a78b0867de12d9103c9a753a97a2a9472549b9674",
+   "from": "TuVGFXEZiKkVUAdeavNrTJKiwi4zeQv6Qf",
+   "to": "TGcKAjLNZstz1hunLY2rJ58PstQgUPB6qz",
+   "amount": 454,
+   "ts": "2026-11-28 12:00:00"
+  },
+  {
+   "hash": "5d7df454ead2c5cdd49fb11c17917a501aa2e499e095b2f67e6cc65e7e294fbe",
+   "from": "TMfQyY2Mi2LsCoHZwVSm46mry3qxyqCgeA",
+   "to": "TB9GMhSjeWWC7zr6rW22fg18gQ66Uni8WM",
+   "amount": 382,
+   "ts": "2026-11-28 14:00:00"
+  },
+  {
+   "hash": "65738bf15833da757d8b88b3971baa6bd1bc6c4ea3d1d619e1491a40f15dc4ad",
+   "from": "TjAcFMCwtEq8NbyiQZjfkztSxNTEVeKNg5",
+   "to": "TB9GMhSjeWWC7zr6rW22fg18gQ66Uni8WM",
+   "amount": 500,
+   "ts": "2026-11-28 15:00:00"
+  },
+  {
+   "hash": "86fdbb810d21983576883a37dcad9533afc35b15660bc5dd19b8e3a128e53145",
+   "from": "TR8x3YjoiXUmq9ALsphXPPzxWBNsBeuRWB",
+   "to": "TGcKAjLNZstz1hunLY2rJ58PstQgUPB6qz",
+   "amount": 211,
+   "ts": "2026-11-28 15:00:00"
+  },
+  {
+   "hash": "518d2787a5f519472ba8621f00766eab41c4fa5a64cb3f7430aa8d992f6d2121",
+   "from": "TuUSr17mESJhSPRaYGokQ3VVUwmfhx8myq",
+   "to": "TB9GMhSjeWWC7zr6rW22fg18gQ66Uni8WM",
+   "amount": 1315,
+   "ts": "2026-11-28 16:00:00"
+  },
+  {
+   "hash": "47ec383a8656b1e773617efaf08b5c22b18ae05c495bfb596de3b3cc609d60b2",
+   "from": "TkJVaCVu8JHT3heeeResv23cebKn92NFmN",
+   "to": "TGcKAjLNZstz1hunLY2rJ58PstQgUPB6qz",
+   "amount": 23,
+   "ts": "2026-11-28 19:00:00"
+  },
+  {
+   "hash": "82a992d13feda01ae5ad5c2f7f08a2e46164e89ecb564eebf5c0151ca182d1b9",
+   "from": "TXa8HzHKfP4niq85yJ6cY5u8EBdnt18daP",
+   "to": "TB9GMhSjeWWC7zr6rW22fg18gQ66Uni8WM",
+   "amount": 2843,
+   "ts": "2026-11-28 22:00:00"
+  },
+  {
+   "hash": "68b7d03b3fda563f6d9cce416d3942ed018f4bd83998d0817ed54398e34cca10",
+   "from": "TywPSBkhvAprnkG4XfvmHnNJwJJb2e8mWT",
+   "to": "TB9GMhSjeWWC7zr6rW22fg18gQ66Uni8WM",
+   "amount": 1480,
+   "ts": "2026-11-28 23:00:00"
+  },
+  {
+   "hash": "66dd688d35e0e3c587e1442feadc056a0d829243fae05381f9cac72f539b1229",
+   "from": "TjAnQ8zx1tPAwRV4whGKAaUvLE96xD8TmG",
+   "to": "TGcKAjLNZstz1hunLY2rJ58PstQgUPB6qz",
+   "amount": 20,
+   "ts": "2026-11-29 04:00:00"
+  }
+ ]
+}

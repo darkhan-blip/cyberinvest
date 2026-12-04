@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Следопыт — AI Forensic & Crypto Investigation Suite</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/vendor/cytoscape.min.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="mark" aria-hidden="true"></span>
+    <div>
+      <div class="brand-name">СЛЕДОПЫТ</div>
+      <div class="brand-sub">ИИ-платформа киберрасследований · v1</div>
+    </div>
+  </div>
+  <nav class="modes" role="tablist">
+    <button class="mode active" data-mode="forensics" role="tab"><span class="mn">01</span>Digital Forensics<small>логи, выгрузки, артефакты хоста</small></button>
+    <button class="mode" data-mode="crypto" role="tab"><span class="mn">02</span>Crypto &amp; Fraud Tracing<small>USDT TRC-20 / ERC-20</small></button>
+  </nav>
+  <div class="status-chips">
+    <span id="chip-llm" class="chip">ИИ: …</span>
+    <button id="btn-history" class="chip chip-btn" title="История расследований">История дел</button>
+  </div>
+</header>
+
+<main class="layout">
+  <!-- ============ LEFT: input + agent ============ -->
+  <aside class="left">
+    <section class="panel" id="input-forensics">
+      <h2><span class="no">01</span>Выберите кейс<span class="aside">синтетические данные</span></h2>
+      <div class="cases" id="demo-forensics"></div>
+      <div class="divider"><span>или свои файлы</span></div>
+      <label class="dropzone" id="dropzone">
+        <input type="file" id="file-input" multiple accept=".log,.txt,.csv,.json,.jsonl,.zip">
+        <div class="dz-icon">ZIP</div>
+        <div>Перетащите логи / выгрузки<br><small>.log .txt .csv .json .jsonl .zip · до <span id="lim-mb">20</span> МБ</small></div>
+      </label>
+      <ul id="file-list" class="file-list"></ul>
+      <div class="row">
+        <label class="toggle"><input type="checkbox" id="f-llm" checked><span></span> ИИ-агент</label>
+        <button class="btn primary" id="btn-run-forensics" disabled>Начать расследование</button>
+      </div>
+    </section>
+
+    <section class="panel hidden" id="input-crypto">
+      <h2><span class="no">01</span>Выберите кейс<span class="aside">синтетические данные</span></h2>
+      <div class="cases" id="demo-crypto"></div>
+      <div class="divider"><span>или свой запрос</span></div>
+      <form id="crypto-form" class="form">
+        <label>Адрес кошелька (TRON / EVM) или хэш транзакции
+          <input id="c-target" required placeholder="T… / 0x… / хэш транзакции" autocomplete="off" spellcheck="false">
+        </label>
+        <div class="grid2">
+          <label>Глубина, хопов <output id="c-hops-out">3</output>
+            <input id="c-hops" type="range" min="1" max="4" value="3">
+          </label>
+          <label>Мин. сумма, USDT
+            <input id="c-min" type="number" min="0" step="1" value="0">
+          </label>
+          <label>С даты <input id="c-start" type="date"></label>
+          <label>По дату <input id="c-end" type="date"></label>
+        </div>
+        <div class="row wrap">
+          <label class="toggle"><input type="checkbox" id="c-live" checked><span></span> Живые API (Tronscan/Etherscan)</label>
+          <label class="toggle"><input type="checkbox" id="c-llm" checked><span></span> ИИ-агент</label>
+        </div>
+        <button class="btn primary full" type="submit">Трассировать средства</button>
+      </form>
+    </section>
+
+    <section class="panel agent">
+      <div class="agent-head">
+        <h2><span class="no">02</span>Ход работы агента</h2>
+        <span id="run-timer" class="muted">—</span>
+      </div>
+      <ol class="phases" id="phases"></ol>
+      <div class="llm-meter hidden" id="llm-meter"></div>
+      <div class="log-filters" id="log-filters">
+        <button class="lf active" data-f="all">Все</button>
+        <button class="lf" data-f="tool">Инструменты</button>
+        <button class="lf" data-f="finding">Находки</button>
+        <button class="lf" data-f="critique">Самопроверка</button>
+        <button class="lf" data-f="llm">ИИ-агент</button>
+      </div>
+      <div class="log" id="log"><div class="empty">Запустите демо-кейс или загрузите данные — здесь появится пошаговый журнал агента.</div></div>
+    </section>
+  </aside>
+
+  <!-- ============ RIGHT: results ============ -->
+  <section class="right">
+    <div class="case-head" id="case-head">
+      <div>
+        <div class="case-kicker" id="case-kicker">Материалы дела</div>
+        <div class="case-title" id="case-title">Нет активного расследования</div>
+        <div class="case-sub muted" id="case-sub">Выберите режим и запустите кейс</div>
+      </div>
+      <div class="exports">
+        <a class="btn ghost" id="exp-md" aria-disabled="true">↓ Markdown</a>
+        <a class="btn ghost" id="exp-json" aria-disabled="true">↓ JSON</a>
+        <button class="btn ghost" id="exp-print" disabled>Печать / PDF</button>
+      </div>
+    </div>
+    <nav class="tabs" id="tabs"></nav>
+    <div class="tab-body" id="tab-body">
+      <div class="placeholder">
+        <div class="stamp">ДЕЛО НЕ ОТКРЫТО</div>
+        <h3>Выберите кейс слева — ИИ-агент проведёт расследование и покажет каждый шаг</h3>
+        <p>Архитектура Mulder: модель сама выбирает инструменты и идёт по следу. Каждая её находка обязана ссылаться на реальный вызов инструмента
+          в audit-логе (provenance gate), а ложные версии не скрываются — они выносятся в отдельный блок с обоснованием.</p>
+        <ol class="pipeline">
+          <li><b>1</b><span>Каталог</span>улики и вопросы следствия</li>
+          <li><b>2</b><span>Извлечение</span>два агента параллельно</li>
+          <li><b>3</b><span>Корреляция</span>межсистемно + TI</li>
+          <li><b>4</b><span>Альт. версия</span>адвокат дьявола и аудит</li>
+          <li><b>5</b><span>Отчёт</span>справка и запросы</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog id="dlg" class="dlg">
+  <form method="dialog"><button class="dlg-close" aria-label="Закрыть">✕</button></form>
+  <div id="dlg-body"></div>
+</dialog>
+
+<div id="print-root" class="print-only"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

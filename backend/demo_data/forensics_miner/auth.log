@@ -1,0 +1,217 @@
+Dec  2 00:02:11 build-02 sshd[20005]: Connection closed by 10.20.0.5 port 45491 [preauth]
+Dec  2 00:07:11 build-02 sshd[20008]: Connection closed by 10.20.0.5 port 40383 [preauth]
+Dec  2 00:12:11 build-02 sshd[20012]: Connection closed by 10.20.0.5 port 56591 [preauth]
+Dec  2 00:17:11 build-02 sshd[20016]: Connection closed by 10.20.0.5 port 57908 [preauth]
+Dec  2 00:22:11 build-02 sshd[20021]: Connection closed by 10.20.0.5 port 40278 [preauth]
+Dec  2 00:27:11 build-02 sshd[20030]: Connection closed by 10.20.0.5 port 55538 [preauth]
+Dec  2 00:32:11 build-02 sshd[20036]: Connection closed by 10.20.0.5 port 41183 [preauth]
+Dec  2 00:37:11 build-02 sshd[20039]: Connection closed by 10.20.0.5 port 44951 [preauth]
+Dec  2 00:42:11 build-02 sshd[20048]: Connection closed by 10.20.0.5 port 42453 [preauth]
+Dec  2 00:47:11 build-02 sshd[20054]: Connection closed by 10.20.0.5 port 42192 [preauth]
+Dec  2 00:52:11 build-02 sshd[20060]: Connection closed by 10.20.0.5 port 50173 [preauth]
+Dec  2 00:57:11 build-02 sshd[20067]: Connection closed by 10.20.0.5 port 56327 [preauth]
+Dec  2 01:02:11 build-02 sshd[20075]: Connection closed by 10.20.0.5 port 47354 [preauth]
+Dec  2 01:07:11 build-02 sshd[20080]: Connection closed by 10.20.0.5 port 57423 [preauth]
+Dec  2 01:12:11 build-02 sshd[20082]: Connection closed by 10.20.0.5 port 53967 [preauth]
+Dec  2 01:14:05 build-02 sshd[20601]: Failed password for invalid user support from 192.0.2.66 port 59072 ssh2
+Dec  2 01:14:14 build-02 sshd[20603]: Failed password for invalid user test from 192.0.2.66 port 57307 ssh2
+Dec  2 01:14:23 build-02 sshd[20612]: Failed password for invalid user oracle from 192.0.2.66 port 53952 ssh2
+Dec  2 01:17:11 build-02 sshd[20091]: Connection closed by 10.20.0.5 port 52566 [preauth]
+Dec  2 01:22:11 build-02 sshd[20094]: Connection closed by 10.20.0.5 port 58671 [preauth]
+Dec  2 01:27:11 build-02 sshd[20102]: Connection closed by 10.20.0.5 port 52351 [preauth]
+Dec  2 01:32:11 build-02 sshd[20108]: Connection closed by 10.20.0.5 port 45702 [preauth]
+Dec  2 01:37:11 build-02 sshd[20113]: Connection closed by 10.20.0.5 port 46566 [preauth]
+Dec  2 01:42:11 build-02 sshd[20121]: Connection closed by 10.20.0.5 port 55391 [preauth]
+Dec  2 01:47:11 build-02 sshd[20128]: Connection closed by 10.20.0.5 port 46628 [preauth]
+Dec  2 01:52:11 build-02 sshd[20132]: Connection closed by 10.20.0.5 port 50795 [preauth]
+Dec  2 01:57:11 build-02 sshd[20134]: Connection closed by 10.20.0.5 port 42578 [preauth]
+Dec  2 02:02:11 build-02 sshd[20139]: Connection closed by 10.20.0.5 port 49059 [preauth]
+Dec  2 02:07:11 build-02 sshd[20145]: Connection closed by 10.20.0.5 port 54069 [preauth]
+Dec  2 02:12:11 build-02 sshd[20153]: Connection closed by 10.20.0.5 port 52537 [preauth]
+Dec  2 02:17:11 build-02 sshd[20158]: Connection closed by 10.20.0.5 port 49106 [preauth]
+Dec  2 02:22:11 build-02 sshd[20161]: Connection closed by 10.20.0.5 port 54849 [preauth]
+Dec  2 02:27:11 build-02 sshd[20169]: Connection closed by 10.20.0.5 port 48973 [preauth]
+Dec  2 02:32:11 build-02 sshd[20176]: Connection closed by 10.20.0.5 port 40000 [preauth]
+Dec  2 02:37:11 build-02 sshd[20184]: Connection closed by 10.20.0.5 port 46402 [preauth]
+Dec  2 02:42:11 build-02 sshd[20187]: Connection closed by 10.20.0.5 port 50086 [preauth]
+Dec  2 02:47:11 build-02 sshd[20196]: Connection closed by 10.20.0.5 port 52352 [preauth]
+Dec  2 02:52:11 build-02 sshd[20198]: Connection closed by 10.20.0.5 port 43923 [preauth]
+Dec  2 02:57:11 build-02 sshd[20207]: Connection closed by 10.20.0.5 port 42186 [preauth]
+Dec  2 03:02:11 build-02 sshd[20210]: Connection closed by 10.20.0.5 port 50575 [preauth]
+Dec  2 03:07:11 build-02 sshd[20219]: Connection closed by 10.20.0.5 port 57662 [preauth]
+Dec  2 03:12:04 build-02 sshd[20617]: Failed password for invalid user admin from 203.0.113.140 port 32270 ssh2
+Dec  2 03:12:11 build-02 sshd[20227]: Connection closed by 10.20.0.5 port 42345 [preauth]
+Dec  2 03:12:16 build-02 sshd[20618]: Failed password for root from 203.0.113.140 port 57264 ssh2
+Dec  2 03:12:33 build-02 sshd[20621]: Failed password for jenkins from 203.0.113.140 port 45512 ssh2
+Dec  2 03:12:52 build-02 sshd[20624]: Failed password for invalid user ci from 203.0.113.140 port 53816 ssh2
+Dec  2 03:13:06 build-02 sshd[20629]: Failed password for invalid user deploy from 203.0.113.140 port 50925 ssh2
+Dec  2 03:13:18 build-02 sshd[20631]: Failed password for invalid user gitlab-runner from 203.0.113.140 port 52016 ssh2
+Dec  2 03:13:35 build-02 sshd[20632]: Failed password for invalid user build from 203.0.113.140 port 43454 ssh2
+Dec  2 03:13:46 build-02 sshd[20640]: Failed password for ubuntu from 203.0.113.140 port 31086 ssh2
+Dec  2 03:13:57 build-02 sshd[20649]: Failed password for invalid user docker from 203.0.113.140 port 31880 ssh2
+Dec  2 03:14:18 build-02 sshd[20651]: Failed password for invalid user test from 203.0.113.140 port 38927 ssh2
+Dec  2 03:14:35 build-02 sshd[20655]: Failed password for invalid user admin from 203.0.113.140 port 59831 ssh2
+Dec  2 03:14:48 build-02 sshd[20662]: Failed password for root from 203.0.113.140 port 35469 ssh2
+Dec  2 03:15:06 build-02 sshd[20664]: Failed password for jenkins from 203.0.113.140 port 55424 ssh2
+Dec  2 03:15:25 build-02 sshd[20671]: Failed password for invalid user ci from 203.0.113.140 port 30839 ssh2
+Dec  2 03:15:44 build-02 sshd[20677]: Failed password for invalid user deploy from 203.0.113.140 port 31700 ssh2
+Dec  2 03:15:56 build-02 sshd[20681]: Failed password for invalid user gitlab-runner from 203.0.113.140 port 35284 ssh2
+Dec  2 03:16:17 build-02 sshd[20689]: Failed password for invalid user build from 203.0.113.140 port 46482 ssh2
+Dec  2 03:16:28 build-02 sshd[20697]: Failed password for ubuntu from 203.0.113.140 port 54747 ssh2
+Dec  2 03:16:43 build-02 sshd[20701]: Failed password for invalid user docker from 203.0.113.140 port 32983 ssh2
+Dec  2 03:17:02 build-02 sshd[20709]: Failed password for invalid user test from 203.0.113.140 port 47075 ssh2
+Dec  2 03:17:11 build-02 sshd[20231]: Connection closed by 10.20.0.5 port 58652 [preauth]
+Dec  2 03:17:22 build-02 sshd[20717]: Failed password for invalid user admin from 203.0.113.140 port 31392 ssh2
+Dec  2 03:17:37 build-02 sshd[20722]: Failed password for root from 203.0.113.140 port 54530 ssh2
+Dec  2 03:17:51 build-02 sshd[20724]: Failed password for jenkins from 203.0.113.140 port 53346 ssh2
+Dec  2 03:18:10 build-02 sshd[20725]: Failed password for invalid user ci from 203.0.113.140 port 53052 ssh2
+Dec  2 03:18:21 build-02 sshd[20732]: Failed password for invalid user deploy from 203.0.113.140 port 41530 ssh2
+Dec  2 03:18:42 build-02 sshd[20733]: Failed password for invalid user gitlab-runner from 203.0.113.140 port 57732 ssh2
+Dec  2 03:18:59 build-02 sshd[20738]: Failed password for invalid user build from 203.0.113.140 port 39144 ssh2
+Dec  2 03:19:16 build-02 sshd[20747]: Failed password for ubuntu from 203.0.113.140 port 51759 ssh2
+Dec  2 03:19:36 build-02 sshd[20751]: Failed password for invalid user docker from 203.0.113.140 port 56759 ssh2
+Dec  2 03:19:48 build-02 sshd[20758]: Failed password for invalid user test from 203.0.113.140 port 39134 ssh2
+Dec  2 03:20:04 build-02 sshd[20766]: Failed password for invalid user admin from 203.0.113.140 port 41302 ssh2
+Dec  2 03:20:22 build-02 sshd[20773]: Failed password for root from 203.0.113.140 port 39487 ssh2
+Dec  2 03:20:41 build-02 sshd[20774]: Failed password for jenkins from 203.0.113.140 port 47241 ssh2
+Dec  2 03:20:58 build-02 sshd[20783]: Failed password for invalid user ci from 203.0.113.140 port 36656 ssh2
+Dec  2 03:21:12 build-02 sshd[20792]: Failed password for invalid user deploy from 203.0.113.140 port 39465 ssh2
+Dec  2 03:21:25 build-02 sshd[20793]: Failed password for invalid user gitlab-runner from 203.0.113.140 port 33828 ssh2
+Dec  2 03:21:37 build-02 sshd[20799]: Failed password for invalid user build from 203.0.113.140 port 52236 ssh2
+Dec  2 03:21:48 build-02 sshd[20801]: Failed password for ubuntu from 203.0.113.140 port 35180 ssh2
+Dec  2 03:22:03 build-02 sshd[20807]: Failed password for invalid user docker from 203.0.113.140 port 39228 ssh2
+Dec  2 03:22:11 build-02 sshd[20238]: Connection closed by 10.20.0.5 port 47507 [preauth]
+Dec  2 03:22:20 build-02 sshd[20808]: Failed password for invalid user test from 203.0.113.140 port 38126 ssh2
+Dec  2 03:22:35 build-02 sshd[20809]: Failed password for invalid user admin from 203.0.113.140 port 47630 ssh2
+Dec  2 03:22:47 build-02 sshd[20811]: Failed password for root from 203.0.113.140 port 40373 ssh2
+Dec  2 03:23:06 build-02 sshd[20818]: Failed password for jenkins from 203.0.113.140 port 52514 ssh2
+Dec  2 03:23:25 build-02 sshd[20821]: Failed password for invalid user ci from 203.0.113.140 port 56844 ssh2
+Dec  2 03:23:36 build-02 sshd[20829]: Failed password for invalid user deploy from 203.0.113.140 port 48952 ssh2
+Dec  2 03:23:56 build-02 sshd[20835]: Failed password for invalid user gitlab-runner from 203.0.113.140 port 53470 ssh2
+Dec  2 03:24:16 build-02 sshd[20837]: Failed password for invalid user build from 203.0.113.140 port 48945 ssh2
+Dec  2 03:24:34 build-02 sshd[20838]: Failed password for ubuntu from 203.0.113.140 port 57391 ssh2
+Dec  2 03:24:46 build-02 sshd[20845]: Failed password for invalid user docker from 203.0.113.140 port 55229 ssh2
+Dec  2 03:24:59 build-02 sshd[20847]: Failed password for invalid user test from 203.0.113.140 port 49040 ssh2
+Dec  2 03:25:15 build-02 sshd[20851]: Failed password for invalid user admin from 203.0.113.140 port 36696 ssh2
+Dec  2 03:25:26 build-02 sshd[20854]: Failed password for root from 203.0.113.140 port 38631 ssh2
+Dec  2 03:25:40 build-02 sshd[20858]: Failed password for jenkins from 203.0.113.140 port 49582 ssh2
+Dec  2 03:26:01 build-02 sshd[20866]: Failed password for invalid user ci from 203.0.113.140 port 37369 ssh2
+Dec  2 03:26:20 build-02 sshd[20867]: Failed password for invalid user deploy from 203.0.113.140 port 43139 ssh2
+Dec  2 03:26:40 build-02 sshd[20874]: Failed password for invalid user gitlab-runner from 203.0.113.140 port 37668 ssh2
+Dec  2 03:27:00 build-02 sshd[20878]: Failed password for invalid user build from 203.0.113.140 port 56257 ssh2
+Dec  2 03:27:11 build-02 sshd[20240]: Connection closed by 10.20.0.5 port 50752 [preauth]
+Dec  2 03:27:14 build-02 sshd[20887]: Failed password for ubuntu from 203.0.113.140 port 34241 ssh2
+Dec  2 03:27:31 build-02 sshd[20893]: Failed password for invalid user docker from 203.0.113.140 port 41890 ssh2
+Dec  2 03:27:52 build-02 sshd[20902]: Failed password for invalid user test from 203.0.113.140 port 39782 ssh2
+Dec  2 03:28:04 build-02 sshd[20909]: Failed password for invalid user admin from 203.0.113.140 port 46713 ssh2
+Dec  2 03:28:22 build-02 sshd[20913]: Failed password for root from 203.0.113.140 port 44759 ssh2
+Dec  2 03:28:41 build-02 sshd[20921]: Failed password for jenkins from 203.0.113.140 port 42347 ssh2
+Dec  2 03:28:53 build-02 sshd[20929]: Failed password for invalid user ci from 203.0.113.140 port 59392 ssh2
+Dec  2 03:29:11 build-02 sshd[20934]: Failed password for invalid user deploy from 203.0.113.140 port 50692 ssh2
+Dec  2 03:29:31 build-02 sshd[20935]: Failed password for invalid user gitlab-runner from 203.0.113.140 port 42914 ssh2
+Dec  2 03:29:52 build-02 sshd[20940]: Failed password for invalid user build from 203.0.113.140 port 54770 ssh2
+Dec  2 03:30:10 build-02 sshd[20944]: Failed password for ubuntu from 203.0.113.140 port 38376 ssh2
+Dec  2 03:30:25 build-02 sshd[20948]: Failed password for invalid user docker from 203.0.113.140 port 54905 ssh2
+Dec  2 03:30:39 build-02 sshd[20956]: Failed password for invalid user test from 203.0.113.140 port 53307 ssh2
+Dec  2 03:30:59 build-02 sshd[20964]: Failed password for invalid user admin from 203.0.113.140 port 48951 ssh2
+Dec  2 03:31:11 build-02 sshd[20971]: Failed password for root from 203.0.113.140 port 53426 ssh2
+Dec  2 03:31:27 build-02 sshd[20975]: Failed password for jenkins from 203.0.113.140 port 45946 ssh2
+Dec  2 03:31:46 build-02 sshd[20981]: Failed password for invalid user ci from 203.0.113.140 port 38634 ssh2
+Dec  2 03:32:02 build-02 sshd[20988]: Failed password for invalid user deploy from 203.0.113.140 port 45312 ssh2
+Dec  2 03:32:11 build-02 sshd[20247]: Connection closed by 10.20.0.5 port 44597 [preauth]
+Dec  2 03:32:20 build-02 sshd[20992]: Failed password for invalid user gitlab-runner from 203.0.113.140 port 30781 ssh2
+Dec  2 03:32:37 build-02 sshd[20996]: Failed password for invalid user build from 203.0.113.140 port 42707 ssh2
+Dec  2 03:32:48 build-02 sshd[21002]: Failed password for ubuntu from 203.0.113.140 port 59180 ssh2
+Dec  2 03:33:04 build-02 sshd[21006]: Failed password for invalid user docker from 203.0.113.140 port 50888 ssh2
+Dec  2 03:33:18 build-02 sshd[21009]: Failed password for invalid user test from 203.0.113.140 port 42992 ssh2
+Dec  2 03:33:37 build-02 sshd[21017]: Failed password for invalid user admin from 203.0.113.140 port 55685 ssh2
+Dec  2 03:33:49 build-02 sshd[21018]: Failed password for root from 203.0.113.140 port 35177 ssh2
+Dec  2 03:34:02 build-02 sshd[21020]: Failed password for jenkins from 203.0.113.140 port 51070 ssh2
+Dec  2 03:34:21 build-02 sshd[21024]: Failed password for invalid user ci from 203.0.113.140 port 37314 ssh2
+Dec  2 03:34:32 build-02 sshd[21030]: Failed password for invalid user deploy from 203.0.113.140 port 43090 ssh2
+Dec  2 03:34:53 build-02 sshd[21037]: Failed password for invalid user gitlab-runner from 203.0.113.140 port 51372 ssh2
+Dec  2 03:37:11 build-02 sshd[20250]: Connection closed by 10.20.0.5 port 54834 [preauth]
+Dec  2 03:41:30 build-02 sshd[21038]: Accepted password for jenkins from 203.0.113.140 port 49822 ssh2
+Dec  2 03:41:30 build-02 sshd[21042]: pam_unix(sshd:session): session opened for user jenkins(uid=112) by (uid=0)
+Dec  2 03:42:11 build-02 sshd[20254]: Connection closed by 10.20.0.5 port 57385 [preauth]
+Dec  2 03:44:02 build-02 sudo[21050]:   jenkins : TTY=pts/0 ; PWD=/var/lib/jenkins ; USER=root ; COMMAND=/usr/bin/docker run -v /:/mnt --rm alpine chroot /mnt /bin/sh
+Dec  2 03:47:11 build-02 sshd[20260]: Connection closed by 10.20.0.5 port 53535 [preauth]
+Dec  2 03:52:11 build-02 sshd[20267]: Connection closed by 10.20.0.5 port 42168 [preauth]
+Dec  2 03:57:11 build-02 sshd[20274]: Connection closed by 10.20.0.5 port 53717 [preauth]
+Dec  2 04:02:11 build-02 sshd[20276]: Connection closed by 10.20.0.5 port 56653 [preauth]
+Dec  2 04:07:11 build-02 sshd[20281]: Connection closed by 10.20.0.5 port 43817 [preauth]
+Dec  2 04:12:11 build-02 sshd[20284]: Connection closed by 10.20.0.5 port 48651 [preauth]
+Dec  2 04:17:11 build-02 sshd[20286]: Connection closed by 10.20.0.5 port 46678 [preauth]
+Dec  2 04:20:07 build-02 sshd[21051]: pam_unix(sshd:session): session closed for user jenkins
+Dec  2 04:22:11 build-02 sshd[20287]: Connection closed by 10.20.0.5 port 53752 [preauth]
+Dec  2 04:27:11 build-02 sshd[20295]: Connection closed by 10.20.0.5 port 55845 [preauth]
+Dec  2 04:32:11 build-02 sshd[20296]: Connection closed by 10.20.0.5 port 45343 [preauth]
+Dec  2 04:37:11 build-02 sshd[20300]: Connection closed by 10.20.0.5 port 43459 [preauth]
+Dec  2 04:42:11 build-02 sshd[20306]: Connection closed by 10.20.0.5 port 55453 [preauth]
+Dec  2 04:47:11 build-02 sshd[20309]: Connection closed by 10.20.0.5 port 53406 [preauth]
+Dec  2 04:52:11 build-02 sshd[20314]: Connection closed by 10.20.0.5 port 53957 [preauth]
+Dec  2 04:57:11 build-02 sshd[20321]: Connection closed by 10.20.0.5 port 50239 [preauth]
+Dec  2 05:02:11 build-02 sshd[20325]: Connection closed by 10.20.0.5 port 56747 [preauth]
+Dec  2 05:07:11 build-02 sshd[20330]: Connection closed by 10.20.0.5 port 40240 [preauth]
+Dec  2 05:12:11 build-02 sshd[20331]: Connection closed by 10.20.0.5 port 51604 [preauth]
+Dec  2 05:17:11 build-02 sshd[20336]: Connection closed by 10.20.0.5 port 59006 [preauth]
+Dec  2 05:22:11 build-02 sshd[20341]: Connection closed by 10.20.0.5 port 40872 [preauth]
+Dec  2 05:27:11 build-02 sshd[20348]: Connection closed by 10.20.0.5 port 52892 [preauth]
+Dec  2 05:32:11 build-02 sshd[20350]: Connection closed by 10.20.0.5 port 53742 [preauth]
+Dec  2 05:37:11 build-02 sshd[20356]: Connection closed by 10.20.0.5 port 53276 [preauth]
+Dec  2 05:42:11 build-02 sshd[20365]: Connection closed by 10.20.0.5 port 51065 [preauth]
+Dec  2 05:47:11 build-02 sshd[20369]: Connection closed by 10.20.0.5 port 53989 [preauth]
+Dec  2 05:52:11 build-02 sshd[20370]: Connection closed by 10.20.0.5 port 54678 [preauth]
+Dec  2 05:57:11 build-02 sshd[20371]: Connection closed by 10.20.0.5 port 45418 [preauth]
+Dec  2 06:02:11 build-02 sshd[20373]: Connection closed by 10.20.0.5 port 51195 [preauth]
+Dec  2 06:07:11 build-02 sshd[20376]: Connection closed by 10.20.0.5 port 46596 [preauth]
+Dec  2 06:12:11 build-02 sshd[20385]: Connection closed by 10.20.0.5 port 53724 [preauth]
+Dec  2 06:17:11 build-02 sshd[20387]: Connection closed by 10.20.0.5 port 40968 [preauth]
+Dec  2 06:22:11 build-02 sshd[20396]: Connection closed by 10.20.0.5 port 57978 [preauth]
+Dec  2 06:27:11 build-02 sshd[20404]: Connection closed by 10.20.0.5 port 45188 [preauth]
+Dec  2 06:32:11 build-02 sshd[20408]: Connection closed by 10.20.0.5 port 53030 [preauth]
+Dec  2 06:37:11 build-02 sshd[20413]: Connection closed by 10.20.0.5 port 49836 [preauth]
+Dec  2 06:42:11 build-02 sshd[20415]: Connection closed by 10.20.0.5 port 43037 [preauth]
+Dec  2 06:47:11 build-02 sshd[20419]: Connection closed by 10.20.0.5 port 41927 [preauth]
+Dec  2 06:52:11 build-02 sshd[20421]: Connection closed by 10.20.0.5 port 59699 [preauth]
+Dec  2 06:57:11 build-02 sshd[20429]: Connection closed by 10.20.0.5 port 51258 [preauth]
+Dec  2 07:02:11 build-02 sshd[20438]: Connection closed by 10.20.0.5 port 50914 [preauth]
+Dec  2 07:07:11 build-02 sshd[20444]: Connection closed by 10.20.0.5 port 43704 [preauth]
+Dec  2 07:12:11 build-02 sshd[20452]: Connection closed by 10.20.0.5 port 48121 [preauth]
+Dec  2 07:17:11 build-02 sshd[20453]: Connection closed by 10.20.0.5 port 50829 [preauth]
+Dec  2 07:22:11 build-02 sshd[20454]: Connection closed by 10.20.0.5 port 56818 [preauth]
+Dec  2 07:27:11 build-02 sshd[20462]: Connection closed by 10.20.0.5 port 53695 [preauth]
+Dec  2 07:32:11 build-02 sshd[20469]: Connection closed by 10.20.0.5 port 56135 [preauth]
+Dec  2 07:37:11 build-02 sshd[20475]: Connection closed by 10.20.0.5 port 49871 [preauth]
+Dec  2 07:42:11 build-02 sshd[20484]: Connection closed by 10.20.0.5 port 56512 [preauth]
+Dec  2 07:47:11 build-02 sshd[20485]: Connection closed by 10.20.0.5 port 57824 [preauth]
+Dec  2 07:52:11 build-02 sshd[20489]: Connection closed by 10.20.0.5 port 52044 [preauth]
+Dec  2 07:57:11 build-02 sshd[20492]: Connection closed by 10.20.0.5 port 48050 [preauth]
+Dec  2 08:02:11 build-02 sshd[20495]: Connection closed by 10.20.0.5 port 48769 [preauth]
+Dec  2 08:07:11 build-02 sshd[20499]: Connection closed by 10.20.0.5 port 57937 [preauth]
+Dec  2 08:12:11 build-02 sshd[20503]: Connection closed by 10.20.0.5 port 49443 [preauth]
+Dec  2 08:17:11 build-02 sshd[20509]: Connection closed by 10.20.0.5 port 50820 [preauth]
+Dec  2 08:22:11 build-02 sshd[20511]: Connection closed by 10.20.0.5 port 55402 [preauth]
+Dec  2 08:27:11 build-02 sshd[20515]: Connection closed by 10.20.0.5 port 59649 [preauth]
+Dec  2 08:32:11 build-02 sshd[20520]: Connection closed by 10.20.0.5 port 47102 [preauth]
+Dec  2 08:37:11 build-02 sshd[20522]: Connection closed by 10.20.0.5 port 54552 [preauth]
+Dec  2 08:42:11 build-02 sshd[20523]: Connection closed by 10.20.0.5 port 48967 [preauth]
+Dec  2 08:47:11 build-02 sshd[20524]: Connection closed by 10.20.0.5 port 52031 [preauth]
+Dec  2 08:52:11 build-02 sshd[20530]: Connection closed by 10.20.0.5 port 51787 [preauth]
+Dec  2 08:57:11 build-02 sshd[20536]: Connection closed by 10.20.0.5 port 43509 [preauth]
+Dec  2 09:02:11 build-02 sshd[20544]: Connection closed by 10.20.0.5 port 58192 [preauth]
+Dec  2 09:07:11 build-02 sshd[20545]: Connection closed by 10.20.0.5 port 46290 [preauth]
+Dec  2 09:10:02 build-02 sshd[21058]: Failed password for sidorov from 10.20.5.33 port 53120 ssh2
+Dec  2 09:10:09 build-02 sshd[21061]: Accepted password for sidorov from 10.20.5.33 port 53120 ssh2
+Dec  2 09:10:09 build-02 sshd[21064]: pam_unix(sshd:session): session opened for user sidorov(uid=1002) by (uid=0)
+Dec  2 09:12:11 build-02 sshd[20551]: Connection closed by 10.20.0.5 port 55801 [preauth]
+Dec  2 09:12:40 build-02 sudo[21066]:   sidorov : TTY=pts/1 ; PWD=/home/sidorov ; USER=root ; COMMAND=/usr/bin/systemctl restart jenkins
+Dec  2 09:17:11 build-02 sshd[20553]: Connection closed by 10.20.0.5 port 54162 [preauth]
+Dec  2 09:22:11 build-02 sshd[20557]: Connection closed by 10.20.0.5 port 57102 [preauth]
+Dec  2 09:27:11 build-02 sshd[20561]: Connection closed by 10.20.0.5 port 48766 [preauth]
+Dec  2 09:32:11 build-02 sshd[20570]: Connection closed by 10.20.0.5 port 48578 [preauth]
+Dec  2 09:37:11 build-02 sshd[20574]: Connection closed by 10.20.0.5 port 55728 [preauth]
+Dec  2 09:42:11 build-02 sshd[20579]: Connection closed by 10.20.0.5 port 46538 [preauth]
+Dec  2 09:47:11 build-02 sshd[20580]: Connection closed by 10.20.0.5 port 53146 [preauth]
+Dec  2 09:52:11 build-02 sshd[20583]: Connection closed by 10.20.0.5 port 49174 [preauth]
+Dec  2 09:57:11 build-02 sshd[20592]: Connection closed by 10.20.0.5 port 46981 [preauth]

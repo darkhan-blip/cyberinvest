@@ -8,7 +8,7 @@ import time
 from contextlib import contextmanager
 from typing import Any, Iterator
 
-from .config import settings
+from .config import ROOT_DIR, settings
 
 _lock = threading.Lock()
 
@@ -55,9 +55,28 @@ def connect() -> Iterator[sqlite3.Connection]:
         conn.close()
 
 
+SEED_CACHE = ROOT_DIR / "backend" / "demo_data" / "llm_cache.json"
+
+
 def init_db() -> None:
     with _lock, connect() as c:
         c.executescript(SCHEMA)
+    seed_cache()
+
+
+def seed_cache(path=None) -> int:
+    """Записанные ответы модели для демо-кейсов: на свежем сервере (деплой) демо воспроизводятся
+    из кэша за секунды, без расхода бесплатной квоты. Существующие записи не трогаем."""
+    from pathlib import Path
+    path = Path(path) if path else SEED_CACHE
+    if not path.exists():
+        return 0
+    rows = json.loads(path.read_text(encoding="utf-8"))
+    with _lock, connect() as c:
+        before = c.total_changes
+        c.executemany("INSERT OR IGNORE INTO api_cache(key, value, created_at) VALUES (?,?,?)",
+                      [(k, v, t) for k, (v, t) in rows.items()])
+        return c.total_changes - before
 
 
 def create_case(case_id: str, mode: str, title: str, input_data: dict) -> None:

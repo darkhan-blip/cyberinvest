@@ -1,3 +1,13 @@
+---
+title: Следопыт
+colorFrom: red
+colorTo: indigo
+sdk: docker
+app_port: 7860
+pinned: false
+short_description: ИИ-агент для криминалистики и трассировки USDT
+---
+
 # Следопыт — AI Forensic & Crypto Investigation Suite (MVP для хакатона)
 
 Платформа для подразделений по борьбе с киберпреступностью: **ИИ-агент, который сам ведёт расследование** — выбирает инструменты, идёт по следу и сдаёт находки, — в двух режимах.
@@ -52,6 +62,23 @@
 .\run.ps1
 ```
 (Linux/macOS: `./run.sh`), затем откройте http://localhost:8000. Нужен Python 3.11+, Node.js не нужен: фронтенд статический, Cytoscape.js лежит в `frontend/vendor` и работает без интернета.
+
+## Деплой на Hugging Face Spaces
+
+Бесплатно, без карты; Space засыпает только после 48 часов без посещений.
+
+1. На huggingface.co: **New Space** → SDK **Docker** → шаблон **Blank** → видимость Public.
+2. В Space: **Settings → Variables and secrets → New secret**: `GEMINI_API_KEY` (и при желании `GEMINI_API_KEYS` — дополнительные ключи через запятую). Ключи хранятся только там, в репозиторий они не попадают.
+3. Отправьте код в Space (нужен токен с правом write: huggingface.co/settings/tokens):
+   ```powershell
+   git remote add space https://huggingface.co/spaces/<имя>/<space>
+   git push space main
+   ```
+   При запросе пароля вставьте токен. Сборка образа (`Dockerfile`) занимает 2–3 минуты.
+
+На свежем сервере база пустая, но записанные ответы модели для шести демо-кейсов подгружаются из `backend/demo_data/llm_cache.json`: демо из кэша идут за секунды и не тратят квоту. После изменения промптов кэш обновляется так: прогнать демо локально и выполнить `python backend/scripts/export_llm_cache.py`. История дел на Space хранится до перезапуска контейнера.
+
+Тот же `Dockerfile` подходит для Render, Railway, Koyeb и своего сервера: порт задаётся переменной `PORT`.
 
 ## 5 фаз (как в Mulder)
 

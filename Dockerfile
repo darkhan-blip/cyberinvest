@@ -1,9 +1,9 @@
-# Образ для Hugging Face Spaces (Docker) и любого хостинга контейнеров. Порт задаётся переменной PORT (по умолчанию 7860).
+# Образ для Render и любого хостинга контейнеров. Порт задаётся переменной PORT (Render подставляет свой; по умолчанию 7860).
 FROM python:3.13-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 PORT=7860
 
-# Hugging Face запускает контейнер от пользователя с uid 1000
+# непривилегированный пользователь (uid 1000)
 RUN useradd -m -u 1000 user
 WORKDIR /app
 

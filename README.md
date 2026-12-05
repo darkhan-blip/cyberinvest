@@ -1,13 +1,3 @@
----
-title: Следопыт
-colorFrom: red
-colorTo: indigo
-sdk: docker
-app_port: 7860
-pinned: false
-short_description: ИИ-агент для криминалистики и трассировки USDT
----
-
 # Следопыт — AI Forensic & Crypto Investigation Suite (MVP для хакатона)
 
 Платформа для подразделений по борьбе с киберпреступностью: **ИИ-агент, который сам ведёт расследование** — выбирает инструменты, идёт по следу и сдаёт находки, — в двух режимах.
@@ -63,22 +53,19 @@ short_description: ИИ-агент для криминалистики и тра
 ```
 (Linux/macOS: `./run.sh`), затем откройте http://localhost:8000. Нужен Python 3.11+, Node.js не нужен: фронтенд статический, Cytoscape.js лежит в `frontend/vendor` и работает без интернета.
 
-## Деплой на Hugging Face Spaces
+## Деплой на Render
 
-Бесплатно, без карты; Space засыпает только после 48 часов без посещений.
+Бесплатно и без карты: веб-сервис собирается из `Dockerfile`, конфигурация лежит в `render.yaml`.
 
-1. На huggingface.co: **New Space** → SDK **Docker** → шаблон **Blank** → видимость Public.
-2. В Space: **Settings → Variables and secrets → New secret**: `GEMINI_API_KEY` (и при желании `GEMINI_API_KEYS` — дополнительные ключи через запятую). Ключи хранятся только там, в репозиторий они не попадают.
-3. Отправьте код в Space (нужен токен с правом write: huggingface.co/settings/tokens):
-   ```powershell
-   git remote add space https://huggingface.co/spaces/<имя>/<space>
-   git push space main
-   ```
-   При запросе пароля вставьте токен. Сборка образа (`Dockerfile`) занимает 2–3 минуты.
+1. Откройте https://render.com/deploy?repo=https://github.com/darkhan-blip/cyberinvest и войдите через GitHub.
+2. Render покажет сервис `cyberinvest` из `render.yaml` и попросит значения `GEMINI_API_KEY` и `GEMINI_API_KEYS` (дополнительные ключи через запятую; можно оставить пустым). Ключи хранятся только в Render.
+3. **Deploy Blueprint.** Сборка занимает 3–5 минут, сайт будет по адресу вида `https://cyberinvest-xxxx.onrender.com`. Дальше каждый push в `main` выкатывается сам.
 
-На свежем сервере база пустая, но записанные ответы модели для шести демо-кейсов подгружаются из `backend/demo_data/llm_cache.json`: демо из кэша идут за секунды и не тратят квоту. После изменения промптов кэш обновляется так: прогнать демо локально и выполнить `python backend/scripts/export_llm_cache.py`. История дел на Space хранится до перезапуска контейнера.
+Ограничения бесплатного тарифа: 512 МБ памяти, 0,1 CPU; сервис засыпает после 15 минут без посещений и просыпается около минуты. Перед защитой откройте сайт заранее или настройте бесплатный пинг `/api/health` раз в 10 минут (например, UptimeRobot) — 750 бесплатных часов в месяц хватает на круглосуточную работу одного сервиса.
 
-Тот же `Dockerfile` подходит для Render, Railway, Koyeb и своего сервера: порт задаётся переменной `PORT`.
+На свежем сервере база пустая, но записанные ответы модели для шести демо-кейсов подгружаются из `backend/demo_data/llm_cache.json`: демо из кэша идут за секунды и не тратят квоту. После изменения промптов кэш обновляется так: прогнать демо локально и выполнить `python backend/scripts/export_llm_cache.py`. История дел хранится до перезапуска контейнера.
+
+Тот же `Dockerfile` подходит для Railway, Koyeb, Fly.io и своего сервера: порт задаётся переменной `PORT`. Hugging Face Spaces с 2026 года размещает Docker-приложения только на платном тарифе.
 
 ## 5 фаз (как в Mulder)
 

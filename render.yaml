@@ -1,0 +1,16 @@
+# Render Blueprint: бесплатный веб-сервис из Dockerfile. Ключи Gemini Render спросит при создании (sync: false),
+# в репозиторий они не попадают.
+services:
+  - type: web
+    name: cyberinvest
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_API_KEYS
+        sync: false
